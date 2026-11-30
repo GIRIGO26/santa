@@ -21,6 +21,7 @@ Adresse: https://girigo26.github.io/santa/
 
 | Was | Link |
 |---|---|
+| Angebotsseite mit Vorschau, Film „Auf dem Tisch“, Paketen und Bestellung | `https://girigo26.github.io/santa/angebot/` |
 | Vorschau für eine Firma, ohne Datei | `https://girigo26.github.io/santa/?marke=Müller+GmbH&farbe=7a1422#Thomas-Müller` |
 | Viele Vorschau-Links und fertige Nachrichten aus einer Liste | `https://girigo26.github.io/santa/akquise/` |
 | Linkliste für einen Kunden (Namen hinein, persönliche Links heraus, QR-Code) | `https://girigo26.github.io/santa/links/?beispiel` |
@@ -106,3 +107,7 @@ Das Logo selbst muss trotzdem in den Ordner `firmen` hochgeladen werden.
 Auf dem Handy ist „Jetzt auf dem Tisch auspacken“ der Hauptknopf, darunter steht „Auf dem Handy auspacken“.
 Der Hauptknopf öffnet die Kamera (Kamera und Bewegungssensor erlauben) und packt dann von selbst aus. Das
 Geschenk steht immer im Bild: Wer sich wegdreht, zieht es mit. Ohne Kamera-Erlaubnis geht es normal weiter.
+
+Die Angebotsseite zeigt das in einem kurzen Film (`angebot/bilder/tisch.mp4`). Er ist aus dem Gruß im
+Tischmodus aufgenommen, der Schreibtisch darin ist nachgebaut. Eine echte Bildschirmaufnahme vom Handy kann
+ihn ersetzen: gleiche Dateinamen (`tisch.mp4`, `tisch.jpg`), 480 Punkte breit, Seitenverhältnis 390 zu 844.
