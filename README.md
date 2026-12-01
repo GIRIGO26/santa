@@ -21,7 +21,8 @@ Adresse: https://girigo26.github.io/santa/
 
 | Was | Link |
 |---|---|
-| Angebotsseite mit Vorschau, Film „Auf dem Tisch“, Paketen und Bestellung | `https://girigo26.github.io/santa/angebot/` |
+| Vorschau mit Bestenliste und eigenem Preis | `https://girigo26.github.io/santa/?marke=Müller+GmbH&farbe=7a1422&liste=1&preis=Ein+Abendessen+mit+dem+Chef#Thomas-Müller` |
+| Angebotsseite mit Film, Vorschau, Bestenliste, Paketen und Bestellung | `https://girigo26.github.io/santa/angebot/` |
 | Vorschau für eine Firma, ohne Datei | `https://girigo26.github.io/santa/?marke=Müller+GmbH&farbe=7a1422#Thomas-Müller` |
 | Viele Vorschau-Links und fertige Nachrichten aus einer Liste | `https://girigo26.github.io/santa/akquise/` |
 | Linkliste für einen Kunden (Namen hinein, persönliche Links heraus, QR-Code) | `https://girigo26.github.io/santa/links/?beispiel` |
@@ -90,6 +91,9 @@ Dafür muss nichts neu gebaut werden. Es braucht zwei Dateien im Ordner `firmen`
 - Der Chef trägt einen Schnurrbart. Ohne: `{ "name": "Claudia", "rolle": "Chefin", "bart": false }`.
 - `text`: der Gruß. `{name}` steht für den Empfänger aus dem Link, `\n\n` beginnt einen neuen Absatz.
 - Eigene Sprüche: `{ "name": "Karin", "rolle": "Chefin", "sprueche": ["Wo bleibt mein Angebot?"] }`.
+- Bestenliste mit Preis: `"bestenliste": { "preis": "Platz 1 lädt der Chef zum Essen ein.", "bis": "2027-01-06" }`.
+  Solange kein Server für die Liste eingerichtet ist, oder mit `"art": "beispiel"`, zeigt sie erfundene Namen
+  und ist als „Beispiel“ gekennzeichnet. `"bedingungen": "https://..."` verlinkt die Teilnahmebedingungen.
 - Was fehlt, wird aus der Standard-Firma übernommen.
 
 ### Die Standard-Firma ändern

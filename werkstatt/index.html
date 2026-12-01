@@ -156,7 +156,7 @@ button { cursor: pointer; }
   bottom: 0;
   max-height: 62%;
   overflow-y: auto;
-  padding-block: 76px 22px;
+  padding-block: 76px 0;
   padding-left: max(22px, env(safe-area-inset-left, 0px));
   padding-right: max(22px, env(safe-area-inset-right, 0px));
   background: linear-gradient(to top, var(--veil) 0%, var(--veil) 80%, var(--veil-clear) 100%);
@@ -190,7 +190,7 @@ button { cursor: pointer; }
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 26px -22px -22px;
+  margin: 26px -22px 0;
   padding: 14px 22px 22px;
   background: var(--night);
 }
@@ -570,6 +570,38 @@ fieldset.feld { border: 0; margin: 0; padding: 0; }
   padding-bottom: 4px;
 }
 .startkarte p { margin: 0; max-width: 44ch; }
+/* The leaderboard under the result: what first place wins, the first five, the player's own line, and the one
+   field for entering. Names are the players' own words, so nothing here trusts their length. */
+.liste { margin: 6px 0 18px; padding-top: 14px; border-top: 1px solid var(--hair-soft); text-align: left; }
+.liste-kopf { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.liste h2 { margin: 0; font-family: var(--font-body); font-weight: 500; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+.liste-marke { padding: 2px 8px; border: 1px solid var(--hair); border-radius: 999px; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cream-soft); }
+.gruss .liste-preis { display: flex; flex-direction: column; gap: 2px; margin: 0 0 10px; max-width: none; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 21px; line-height: 1.2; color: var(--gold-light); }
+.liste-preis strong { font-family: var(--font-body); font-style: normal; font-weight: 500; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream-soft); }
+.liste-stand { list-style: none; margin: 0 0 8px; padding: 0; }
+.liste-stand li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; align-items: baseline; gap: 8px; padding: 6px 8px; border-radius: 8px; font-size: 16px; line-height: 1.3; }
+.liste-stand li b { font-family: var(--font-display); font-weight: 600; font-size: 19px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.liste-stand li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.liste-stand li i { font-style: normal; font-variant-numeric: tabular-nums; color: var(--cream-soft); }
+.liste-stand li.ich { background: rgba(217, 183, 108, 0.16); box-shadow: inset 0 0 0 1px var(--hair); }
+.liste-stand li.ich i { color: var(--gold-light); }
+.gruss .liste-lage { margin: 0 0 10px; font-size: 15px; color: var(--cream); }
+.liste-eintrag { display: flex; flex-direction: column; gap: 6px; }
+.liste-eintrag label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cream-soft); }
+.liste-reihe { display: flex; gap: 8px; }
+.liste-reihe input { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 8px 12px; border: 1px solid var(--hair); border-radius: 10px; background: #060a09; color: var(--cream); font: inherit; font-size: 17px; -webkit-user-select: text; user-select: text; }
+.liste-reihe button { flex: none; width: auto; min-height: 46px; padding-inline: 18px; }
+.liste-eintrag small { font-size: 12.5px; line-height: 1.45; color: var(--cream-soft); }
+.liste-eintrag small a { color: var(--gold-light); text-underline-offset: 3px; }
+.gruss .liste-meins { margin: 0; }
+.liste-meins button { padding: 6px 0; border: 0; background: none; color: var(--cream-soft); font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.gruss.kurz .liste { margin-top: 14px; }
+/* The same on the card before a fight, in two lines. */
+.startkarte .start-liste { display: flex; flex-direction: column; gap: 2px; margin-top: 2px; font-size: 14px; line-height: 1.35; color: var(--cream-soft); }
+.start-liste strong { font-weight: 500; color: var(--gold-light); }
+.haken { display: flex; align-items: center; gap: 8px; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--cream); }
+.feld input[type="date"] { padding: 8px 10px; border: 1px solid var(--hair-soft); border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+
 /* The introduction: who is on, as a card at the bottom. It lets taps through, except on its button. */
 .vorstellung {
   position: absolute;
@@ -611,13 +643,17 @@ fieldset.feld { border: 0; margin: 0; padding: 0; }
     max-width: 560px;
     max-height: none;
     display: flex;
-    align-items: center;
-    padding-block: 96px 40px;
+    padding-block: 122px 40px;
     padding-left: 24px;
     padding-right: max(56px, env(safe-area-inset-right, 0px));
     background: linear-gradient(to left, var(--veil) 0%, var(--veil) 45%, var(--veil-clear) 100%);
+    /* A long column scrolls. What scrolls up fades out below the logo instead of running into it. */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 84px, #000 120px);
+    mask-image: linear-gradient(to bottom, transparent 84px, #000 120px);
   }
-  .gruss-inhalt { margin: 0; }
+  /* The button stays in the first view: here the leaderboard comes after it, not before. */
+  .gruss-inhalt { margin: auto 0; display: flex; flex-direction: column; }
+  .liste { order: 3; margin: 24px 0 0; }
   .vorstellung { padding-block: 56px 22px; gap: 3px; }
   .gruss h1 { font-size: 64px; }
   .gruss .botschaft p { font-size: 17px; }
@@ -702,6 +738,7 @@ fieldset.feld { border: 0; margin: 0; padding: 0; }
     <p class="fuer" id="start-fuer"></p>
     <h2 id="start-titel">Schneeballschlacht</h2>
     <p id="start-text"></p>
+    <p class="start-liste" id="start-liste" hidden><strong></strong><span></span></p>
     <button class="knopf-gold gross" type="button" id="los">Los geht's</button>
     <button class="knopf-fein gross" type="button" id="start-tisch" hidden>Auf dem Tisch spielen</button>
   </div>
@@ -720,6 +757,21 @@ fieldset.feld { border: 0; margin: 0; padding: 0; }
         <div id="gruss-text"></div>
         <p class="unterschrift" id="gruss-unterschrift"></p>
       </div>
+      <section class="liste" id="liste" aria-labelledby="liste-titel" hidden>
+        <div class="liste-kopf"><h2 id="liste-titel">Bestenliste</h2><span class="liste-marke" id="liste-marke" hidden>Beispiel</span></div>
+        <p class="liste-preis" id="liste-preis" hidden><strong>Der Preis</strong><span></span></p>
+        <ol class="liste-stand" id="liste-stand"></ol>
+        <p class="liste-lage" id="liste-lage" role="status"></p>
+        <form class="liste-eintrag" id="liste-eintrag" novalidate hidden>
+          <label for="liste-name">Ihr Name in der Liste</label>
+          <div class="liste-reihe">
+            <input id="liste-name" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+            <button class="knopf-gold" type="submit" id="liste-knopf">Eintragen</button>
+          </div>
+          <small id="liste-hinweis"></small>
+        </form>
+        <p class="liste-meins" id="liste-meins" hidden><button type="button" id="liste-loeschen">Meinen Eintrag löschen</button></p>
+      </section>
       <div class="aktionen" id="aktionen">
         <p class="neu" id="bilanz-neu" hidden><strong></strong><span></span></p>
         <button class="knopf-gold gross" type="button" id="nochmal">Nächste Runde</button>
@@ -772,6 +824,12 @@ fieldset.feld { border: 0; margin: 0; padding: 0; }
         <button class="knopf-fein" type="button" id="gesicht-weg">Ohne Foto</button>
       </div>
     </div>
+    <fieldset class="feld">
+      <legend>Bestenliste unter den Empfängern (hier als Beispiel)</legend>
+      <label class="haken"><input id="f-liste" type="checkbox"> Bestenliste zeigen</label>
+      <input id="f-preis" type="text" maxlength="110" autocomplete="off" placeholder="Was Platz 1 gewinnt" aria-label="Was Platz 1 gewinnt">
+      <input id="f-bis" type="date" aria-label="Letzter Tag der Aktion">
+    </fieldset>
     <div class="feld">
       <label for="f-titel">Überschrift</label>
       <input id="f-titel" type="text" maxlength="40" autocomplete="off">
@@ -799,7 +857,7 @@ fieldset.feld { border: 0; margin: 0; padding: 0; }
 </div>
 
 <script>
-window.GRUSS = {"firma":"GIRI","empfaenger":"","farbe":"#1F4DA7","titel":"Frohe Weihnachten","text":"Guten Tag {name},\n\nvielen Dank für die gute Zusammenarbeit im Jahr 2026.\n\nWir wünschen Ihnen und Ihrer Familie ruhige Feiertage und einen guten Start ins neue Jahr.","unterschrift":"Ihr Team von GIRI","team":[{"name":"Chef","rolle":""},{"name":"Vertrieb","rolle":""},{"name":"Service","rolle":""}],"logo":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNzEgMTQ4IiB3aWR0aD0iMzcxIiBoZWlnaHQ9IjE0OCI+PHBhdGggZmlsbD0iIzAwMDAwMCIgZD0iTTE5LjAgMTQ1LjhMMy40IDE0NS44TDMuMiAxNDUuNkwzLjAgMTQ1LjRMMy4wIDc0LjNMMy4wIDMuMUwzLjIgMi45TDMuNCAyLjdMNzIuOCAyLjdMMTQyLjMgMi43TDE0Mi42IDIuOUwxNDIuOCAzLjJMMTQyLjggMTkuNkwxNDIuOCAzNi4xTDE0Mi42IDM2LjRMMTQyLjQgMzYuN0w5MC42IDM2LjdMMzguOCAzNi43TDM4LjAgMzYuOEwzNy4zIDM3LjBMMzcuMSAzNy4yTDM3LjAgMzcuNEwzNy4wIDczLjlMMzcuMCAxMTAuNUwzNy4yIDExMS4wTDM3LjQgMTExLjVMMzcuOCAxMTEuN0wzOC4yIDExMS44TDUyLjkgMTExLjhMNjcuNyAxMTEuOEw2Ny44IDExMi4yTDY4LjAgMTEyLjVMNjcuNyAxMTIuOEw2Ny4zIDExMy4xTDUwLjkgMTI5LjVMMzQuNSAxNDUuOEwxOS4wIDE0NS44Wk0xNjUuOCAxNDUuOEwxNDkuMiAxNDUuOEwxNDkuMCAxNDUuNUwxNDguOCAxNDUuMkwxNDguOCAxMDguOEwxNDguOCA3Mi40TDE0OS4xIDcyLjFMMTQ5LjQgNzEuOEwxNjUuOCA3MS44TDE4Mi4yIDcxLjhMMTgyLjUgNzIuMEwxODIuOCA3Mi4yTDE4Mi44IDEwOC44TDE4Mi44IDE0NS40TDE4Mi42IDE0NS42TDE4Mi40IDE0NS44TDE2NS44IDE0NS44Wk0yMDUuOSAxNDUuOEwxODkuMiAxNDUuOEwxODkuMCAxNDUuNUwxODguOCAxNDUuMkwxODguOCA5NC4yTDE4OC44IDQzLjJMMTg5LjEgNDIuOUwxODkuNCA0Mi43TDIwNi4wIDQyLjdMMjIyLjcgNDIuN0wyMjIuOCA0My4wTDIyMy4wIDQzLjNMMjIzLjAgNTcuMkwyMjMuMCA3MS4xTDIyMy4zIDcxLjVMMjIzLjUgNzEuOEwyNDguMiA3MS44TDI3My4wIDcxLjhMMjczLjQgNzEuN0wyNzMuOCA3MS41TDI4My44IDYxLjVMMjkzLjggNTEuNUwyOTQuMSA1MC45TDI5NC40IDUwLjRMMjk0LjUgNDQuMEwyOTQuNSAzNy42TDI5NC4yIDM3LjJMMjkzLjkgMzYuOEwyNDEuNiAzNi43TDE4OS4yIDM2LjdMMTg5LjAgMzYuNEwxODguOCAzNi4xTDE4OC44IDE5LjdMMTg4LjggMy4yTDE4OS4xIDIuOUwxODkuNCAyLjdMMjU4LjcgMi43TDMyOC4wIDIuN0wzMjguMyAzLjBMMzI4LjcgMy4yTDMyOC43IDM0LjVMMzI4LjcgNjUuN0wzMjguNCA2Ni4wTDMyOC4xIDY2LjNMMzA4LjUgODUuOUwyODkuMCAxMDUuNUwyODkuMSAxMDYuMEwyODkuMiAxMDYuNUwzMDEuNyAxMTkuMUwzMTQuMiAxMzEuNkwzMjEuMSAxMzguNUwzMjcuOSAxNDUuNEwzMjcuOCAxNDUuNkwzMjcuNyAxNDUuOEwzMDQuMCAxNDUuOEwyODAuMiAxNDUuOEwyNzkuOCAxNDUuNkwyNzkuNCAxNDUuM0wyNTkuNyAxMjUuNkwyMzkuOSAxMDUuOEwyMzEuOCAxMDUuOEwyMjMuNiAxMDUuOEwyMjMuMyAxMDYuMEwyMjMuMCAxMDYuMkwyMjMuMCAxMjUuOEwyMjMuMCAxNDUuNEwyMjIuOCAxNDUuNkwyMjIuNiAxNDUuOEwyMDUuOSAxNDUuOFpNMzUxLjggMTQ1LjhMMzM1LjIgMTQ1LjhMMzM0LjkgMTQ1LjZMMzM0LjcgMTQ1LjNMMzM0LjcgMTA4LjhMMzM0LjcgNzIuNEwzMzUuMCA3Mi4xTDMzNS4zIDcxLjhMMzUxLjcgNzEuOEwzNjguMiA3MS44TDM2OC41IDcyLjBMMzY4LjggNzIuMkwzNjguOCAxMDguOEwzNjguOCAxNDUuNEwzNjguNiAxNDUuNkwzNjguNCAxNDUuOEwzNTEuOCAxNDUuOFpNMTY1LjkgMzYuN0wxNDkuNCAzNi44TDE0OS4xIDM2LjVMMTQ4LjggMzYuMkwxNDguOCAxOS43TDE0OC44IDMuMkwxNDkuMSAyLjlMMTQ5LjQgMi43TDE2NS45IDIuN0wxODIuMyAyLjdMMTgyLjYgMi45TDE4Mi44IDMuMkwxODIuOCAxOS42TDE4Mi44IDM2LjFMMTgyLjYgMzYuNEwxODIuNCAzNi43TDE2NS45IDM2LjdaIj48L3BhdGg+PHBhdGggZmlsbD0iIzFGNERBNyIgZD0iTTY3LjUgMTQ1LjhMNDMuNSAxNDUuOEw0My40IDE0NS43TDQzLjMgMTQ1LjVMNDMuOCAxNDUuMEw0NC4zIDE0NC40TDYyLjggMTI1LjlMODEuMyAxMDcuNEw4MS43IDEwNy4xTDgyLjIgMTA2LjhMODIuMiAxMDYuNUw4Mi4yIDEwNi4yTDgyLjAgMTA2LjBMODEuOCAxMDUuOEw2My4xIDEwNS44TDQ0LjQgMTA1LjhMNDQuMSAxMDUuN0w0My44IDEwNS42TDQzLjggMTA1LjRMNDMuOCAxMDUuMkw2MC41IDg4LjZMNzcuMSA3Mi4wTDc3LjMgNzIuMEw3Ny42IDcyLjBMMTEwLjAgNzIuMEwxNDIuNCA3Mi4wTDE0Mi42IDcyLjJMMTQyLjggNzIuNEwxNDIuOCAxMDguOEwxNDIuOCAxNDUuM0wxNDIuNiAxNDUuNkwxNDIuMyAxNDUuOEwxMjUuOSAxNDUuOEwxMDkuNCAxNDUuOEwxMDkuMCAxNDUuNkwxMDguNiAxNDUuNEwxMDguNiAxMzcuOUwxMDguNSAxMzAuNUwxMDguMyAxMzAuM0wxMDguMSAxMzAuMkwxMDcuOCAxMzAuMkwxMDcuNiAxMzAuMkwxMDAuMCAxMzcuOEw5Mi40IDE0NS40TDkyLjAgMTQ1LjZMOTEuNSAxNDUuOEw2Ny41IDE0NS44Wk0zNTEuOCAzNi43TDMzNS40IDM2LjdMMzM1LjEgMzYuNEwzMzQuOCAzNi4xTDMzNC44IDIwLjFMMzM0LjggNC4xTDMzNC44IDMuN0wzMzQuOCAzLjNMMzM1LjAgMy4wTDMzNS4zIDIuOEwzNTEuOCAyLjhMMzY4LjQgMi44TDM2OC42IDMuMUwzNjguOCAzLjRMMzY4LjggMTkuOEwzNjguOCAzNi4xTDM2OC41IDM2LjRMMzY4LjMgMzYuN0wzNTEuOCAzNi43WiI+PC9wYXRoPjwvc3ZnPg=="};
+window.GRUSS = {"firma":"GIRI","empfaenger":"","farbe":"#1F4DA7","titel":"Frohe Weihnachten","text":"Guten Tag {name},\n\nvielen Dank für die gute Zusammenarbeit im Jahr 2026.\n\nWir wünschen Ihnen und Ihrer Familie ruhige Feiertage und einen guten Start ins neue Jahr.","unterschrift":"Ihr Team von GIRI","team":[{"name":"Chef","rolle":""},{"name":"Vertrieb","rolle":""},{"name":"Service","rolle":""}],"logo":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNzEgMTQ4IiB3aWR0aD0iMzcxIiBoZWlnaHQ9IjE0OCI+PHBhdGggZmlsbD0iIzAwMDAwMCIgZD0iTTE5LjAgMTQ1LjhMMy40IDE0NS44TDMuMiAxNDUuNkwzLjAgMTQ1LjRMMy4wIDc0LjNMMy4wIDMuMUwzLjIgMi45TDMuNCAyLjdMNzIuOCAyLjdMMTQyLjMgMi43TDE0Mi42IDIuOUwxNDIuOCAzLjJMMTQyLjggMTkuNkwxNDIuOCAzNi4xTDE0Mi42IDM2LjRMMTQyLjQgMzYuN0w5MC42IDM2LjdMMzguOCAzNi43TDM4LjAgMzYuOEwzNy4zIDM3LjBMMzcuMSAzNy4yTDM3LjAgMzcuNEwzNy4wIDczLjlMMzcuMCAxMTAuNUwzNy4yIDExMS4wTDM3LjQgMTExLjVMMzcuOCAxMTEuN0wzOC4yIDExMS44TDUyLjkgMTExLjhMNjcuNyAxMTEuOEw2Ny44IDExMi4yTDY4LjAgMTEyLjVMNjcuNyAxMTIuOEw2Ny4zIDExMy4xTDUwLjkgMTI5LjVMMzQuNSAxNDUuOEwxOS4wIDE0NS44Wk0xNjUuOCAxNDUuOEwxNDkuMiAxNDUuOEwxNDkuMCAxNDUuNUwxNDguOCAxNDUuMkwxNDguOCAxMDguOEwxNDguOCA3Mi40TDE0OS4xIDcyLjFMMTQ5LjQgNzEuOEwxNjUuOCA3MS44TDE4Mi4yIDcxLjhMMTgyLjUgNzIuMEwxODIuOCA3Mi4yTDE4Mi44IDEwOC44TDE4Mi44IDE0NS40TDE4Mi42IDE0NS42TDE4Mi40IDE0NS44TDE2NS44IDE0NS44Wk0yMDUuOSAxNDUuOEwxODkuMiAxNDUuOEwxODkuMCAxNDUuNUwxODguOCAxNDUuMkwxODguOCA5NC4yTDE4OC44IDQzLjJMMTg5LjEgNDIuOUwxODkuNCA0Mi43TDIwNi4wIDQyLjdMMjIyLjcgNDIuN0wyMjIuOCA0My4wTDIyMy4wIDQzLjNMMjIzLjAgNTcuMkwyMjMuMCA3MS4xTDIyMy4zIDcxLjVMMjIzLjUgNzEuOEwyNDguMiA3MS44TDI3My4wIDcxLjhMMjczLjQgNzEuN0wyNzMuOCA3MS41TDI4My44IDYxLjVMMjkzLjggNTEuNUwyOTQuMSA1MC45TDI5NC40IDUwLjRMMjk0LjUgNDQuMEwyOTQuNSAzNy42TDI5NC4yIDM3LjJMMjkzLjkgMzYuOEwyNDEuNiAzNi43TDE4OS4yIDM2LjdMMTg5LjAgMzYuNEwxODguOCAzNi4xTDE4OC44IDE5LjdMMTg4LjggMy4yTDE4OS4xIDIuOUwxODkuNCAyLjdMMjU4LjcgMi43TDMyOC4wIDIuN0wzMjguMyAzLjBMMzI4LjcgMy4yTDMyOC43IDM0LjVMMzI4LjcgNjUuN0wzMjguNCA2Ni4wTDMyOC4xIDY2LjNMMzA4LjUgODUuOUwyODkuMCAxMDUuNUwyODkuMSAxMDYuMEwyODkuMiAxMDYuNUwzMDEuNyAxMTkuMUwzMTQuMiAxMzEuNkwzMjEuMSAxMzguNUwzMjcuOSAxNDUuNEwzMjcuOCAxNDUuNkwzMjcuNyAxNDUuOEwzMDQuMCAxNDUuOEwyODAuMiAxNDUuOEwyNzkuOCAxNDUuNkwyNzkuNCAxNDUuM0wyNTkuNyAxMjUuNkwyMzkuOSAxMDUuOEwyMzEuOCAxMDUuOEwyMjMuNiAxMDUuOEwyMjMuMyAxMDYuMEwyMjMuMCAxMDYuMkwyMjMuMCAxMjUuOEwyMjMuMCAxNDUuNEwyMjIuOCAxNDUuNkwyMjIuNiAxNDUuOEwyMDUuOSAxNDUuOFpNMzUxLjggMTQ1LjhMMzM1LjIgMTQ1LjhMMzM0LjkgMTQ1LjZMMzM0LjcgMTQ1LjNMMzM0LjcgMTA4LjhMMzM0LjcgNzIuNEwzMzUuMCA3Mi4xTDMzNS4zIDcxLjhMMzUxLjcgNzEuOEwzNjguMiA3MS44TDM2OC41IDcyLjBMMzY4LjggNzIuMkwzNjguOCAxMDguOEwzNjguOCAxNDUuNEwzNjguNiAxNDUuNkwzNjguNCAxNDUuOEwzNTEuOCAxNDUuOFpNMTY1LjkgMzYuN0wxNDkuNCAzNi44TDE0OS4xIDM2LjVMMTQ4LjggMzYuMkwxNDguOCAxOS43TDE0OC44IDMuMkwxNDkuMSAyLjlMMTQ5LjQgMi43TDE2NS45IDIuN0wxODIuMyAyLjdMMTgyLjYgMi45TDE4Mi44IDMuMkwxODIuOCAxOS42TDE4Mi44IDM2LjFMMTgyLjYgMzYuNEwxODIuNCAzNi43TDE2NS45IDM2LjdaIj48L3BhdGg+PHBhdGggZmlsbD0iIzFGNERBNyIgZD0iTTY3LjUgMTQ1LjhMNDMuNSAxNDUuOEw0My40IDE0NS43TDQzLjMgMTQ1LjVMNDMuOCAxNDUuMEw0NC4zIDE0NC40TDYyLjggMTI1LjlMODEuMyAxMDcuNEw4MS43IDEwNy4xTDgyLjIgMTA2LjhMODIuMiAxMDYuNUw4Mi4yIDEwNi4yTDgyLjAgMTA2LjBMODEuOCAxMDUuOEw2My4xIDEwNS44TDQ0LjQgMTA1LjhMNDQuMSAxMDUuN0w0My44IDEwNS42TDQzLjggMTA1LjRMNDMuOCAxMDUuMkw2MC41IDg4LjZMNzcuMSA3Mi4wTDc3LjMgNzIuMEw3Ny42IDcyLjBMMTEwLjAgNzIuMEwxNDIuNCA3Mi4wTDE0Mi42IDcyLjJMMTQyLjggNzIuNEwxNDIuOCAxMDguOEwxNDIuOCAxNDUuM0wxNDIuNiAxNDUuNkwxNDIuMyAxNDUuOEwxMjUuOSAxNDUuOEwxMDkuNCAxNDUuOEwxMDkuMCAxNDUuNkwxMDguNiAxNDUuNEwxMDguNiAxMzcuOUwxMDguNSAxMzAuNUwxMDguMyAxMzAuM0wxMDguMSAxMzAuMkwxMDcuOCAxMzAuMkwxMDcuNiAxMzAuMkwxMDAuMCAxMzcuOEw5Mi40IDE0NS40TDkyLjAgMTQ1LjZMOTEuNSAxNDUuOEw2Ny41IDE0NS44Wk0zNTEuOCAzNi43TDMzNS40IDM2LjdMMzM1LjEgMzYuNEwzMzQuOCAzNi4xTDMzNC44IDIwLjFMMzM0LjggNC4xTDMzNC44IDMuN0wzMzQuOCAzLjNMMzM1LjAgMy4wTDMzNS4zIDIuOEwzNTEuOCAyLjhMMzY4LjQgMi44TDM2OC42IDMuMUwzNjguOCAzLjRMMzY4LjggMTkuOEwzNjguOCAzNi4xTDM2OC41IDM2LjRMMzY4LjMgMzYuN0wzNTEuOCAzNi43WiI+PC9wYXRoPjwvc3ZnPg==","bestenliste":{"preis":"Wer am 6. Januar oben steht, bestimmt, wohin wir 500 € spenden.","bis":"2027-01-06","art":"beispiel"}};
 window.GRUSS_VORSCHAU = true;
 window.GRUSS_BASIS = "../";
 </script>
