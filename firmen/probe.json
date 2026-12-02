@@ -1,0 +1,16 @@
+{
+  "firma": "Probe GmbH",
+  "farbe": "#14274f",
+  "team": [
+    { "name": "Thomas", "rolle": "Chef" },
+    { "name": "Sabine", "rolle": "Vertrieb" },
+    { "name": "Emre", "rolle": "Service" }
+  ],
+  "titel": "Frohe Weihnachten",
+  "text": "Guten Tag {name},\n\ndas ist die Probe für die echte Bestenliste. Einträge hier landen auf dem Server.",
+  "unterschrift": "Ihr Team von Probe GmbH",
+  "bestenliste": {
+    "preis": "Platz 1 lädt der Chef zum Essen ein.",
+    "bis": "2027-01-31"
+  }
+}

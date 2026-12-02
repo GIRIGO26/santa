@@ -1,0 +1,3 @@
+# The database of the leaderboard (Supabase). With the project connected to this repository and "Deploy to
+# production" switched on, Supabase runs the files in supabase/migrations on every push to this branch.
+project_id = "ntsuzsfuxaychrhpsbrr"
