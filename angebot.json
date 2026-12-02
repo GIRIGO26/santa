@@ -2,5 +2,9 @@
   "seite": "angebot/",
   "impressum": "impressum/",
   "datenschutz": "datenschutz/",
-  "email": "bjoern@ar-giri.com"
+  "email": "bjoern@ar-giri.com",
+  "bestenliste": {
+    "url": "https://ntsuzsfuxaychrhpsbrr.supabase.co",
+    "schluessel": "sb_publishable_cGtV89PeWm0rkk3eNslqkg_YEjWMyJ0"
+  }
 }
