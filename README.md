@@ -33,6 +33,9 @@ Die Adresse ohne Zusatz öffnet die Angebotsseite. Jeder Link mit Firma, Namen o
 | Viele Vorschau-Links, fertige Nachrichten und Erinnerungen aus einer Liste | `https://www.santa.leia-ai.de/akquise/` |
 | Linkliste für einen Kunden (Namen hinein, persönliche Links heraus, QR-Code) | `https://www.santa.leia-ai.de/links/?beispiel` |
 
+- Die Angebotsseite nennt über der Überschrift, von wem sie ist („Ein kleines Winterprojekt von Dr. Björn
+  Schwerdtfeger“, „Made in Munich“), und zeigt unter den beiden Knöpfen das unterschriebene Versprechen: gezahlt
+  wird erst, wenn der Gruß gefällt. Die Texte kommen beim Bauen aus den Angaben des Anbieters (`macher`).
 - Eine Vorschau trägt an der Ecke des Logos dauerhaft das Wort „Vorschau“ und zeigt statt eines Logos einen
   Schriftzug mit dem Anfangsbuchstaben der Firma.
 - Die Liste im Akquise-Werkzeug: eine Zeile pro Firma, `Firma; Farbe; Empfänger; E-Mail; Telefon` (nur die
@@ -104,6 +107,8 @@ Dafür muss nichts neu gebaut werden. Es braucht zwei Dateien im Ordner `firmen`
 - Bestenliste mit Preis: `"bestenliste": { "preis": "Platz 1 lädt der Chef zum Essen ein.", "bis": "2027-01-06" }`.
   Solange kein Server für die Liste eingerichtet ist, oder mit `"art": "beispiel"`, zeigt sie erfundene Namen
   und ist als „Beispiel“ gekennzeichnet. `"bedingungen": "https://..."` verlinkt die Teilnahmebedingungen.
+  Direkt unter der Punktzahl führt eine Zeile zur Liste („Platz 2 von 12: jetzt eintragen“): Ein Tipp darauf
+  bringt auf dem Handy die Liste und das Feld zum Eintragen ins Bild.
 - Was fehlt, wird aus der Standard-Firma übernommen.
 
 ### Die Standard-Firma ändern

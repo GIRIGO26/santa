@@ -70,6 +70,54 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 .buehne { background: radial-gradient(120% 70% at 70% 30%, #1b1408 0%, var(--night) 62%); padding-block: clamp(36px, 7vw, 84px) clamp(40px, 7vw, 90px); }
 .buehne .innen { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+/* Who is behind this: a name and a place are what a buyer trusts first. Above the headline stands what the offer
+   is called, who made it and where; under the buttons the maker's promise, signed like a letter. */
+.buehne:has(.absender) { padding-top: clamp(16px, 2.6vw, 26px); }
+.absender {
+  max-width: 1080px;
+  margin: 0 auto clamp(26px, 4.6vw, 52px);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hair-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.absender .name {
+  margin-right: auto;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 1;
+  color: var(--gold-light);
+}
+.absender p { order: 1; font-size: 14px; line-height: 1.35; color: var(--cream-soft); }
+.absender p strong { font-weight: 500; color: var(--cream); white-space: nowrap; }
+.absender em {
+  order: 2;
+  padding: 3px 10px;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--gold-light);
+}
+.zusage { margin: 6px 0 0; padding: 2px 0 2px 18px; border-left: 2px solid var(--gold-deep); display: flex; flex-direction: column; gap: 8px; max-width: 34em; }
+.zusage blockquote { margin: 0; font-size: 16px; line-height: 1.5; color: var(--cream); text-wrap: balance; }
+.zusage figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.zusage .signatur { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 29px; line-height: 1.1; color: var(--gold-light); }
+.zusage .ort { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream-soft); }
+/* On a phone the place stands beside the name and the maker's line has the row below to itself: one row less
+   above the headline, so that the first button stays on the first screen. */
+@media (max-width: 640px) {
+  .absender { margin-bottom: 22px; }
+  .absender p { order: 3; flex-basis: 100%; }
+}
+@media (max-width: 374px) { .absender p { font-size: 13px; } }
 .schau { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
 .abschnitt > .innen.bauen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
@@ -270,6 +318,11 @@ button, input, textarea, select { font: inherit; color: inherit; }
 <body>
 
 <header class="buehne band">
+  <div class="absender">
+    <span class="name">Schneeball-Gruß</span>
+    <em>Made in Munich</em>
+    <p>Ein kleines Winterprojekt von <strong>Dr. Björn Schwerdtfeger</strong></p>
+  </div>
   <div class="innen">
     <div class="these">
       <p class="klein">Der Weihnachtsgruß für Firmen, der zurückwirft</p>
@@ -279,6 +332,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
         <a class="knopf" href="#vorschau-bauen">Meinen Gruß ansehen</a>
         <a class="knopf fein" href="#preise">Pakete und Preise</a>
       </div>
+      <figure class="zusage">
+        <blockquote>„Der Schnee ist künstlich. Mein Versprechen ist echt: Sie zahlen erst, wenn Ihnen Ihr Gruß gefällt.“</blockquote>
+        <figcaption><span class="signatur">Björn Schwerdtfeger</span><span class="ort">München, im Advent 2026</span></figcaption>
+      </figure>
     </div>
     <div class="schau">
       <div class="raum">
@@ -594,6 +651,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 <footer class="fuss band">
   <div class="innen">
     <span>Schneeball-Gruß</span>
+    <span>Ein kleines Winterprojekt von Dr. Björn Schwerdtfeger · Made in Munich</span>
     <a id="f-impressum" href="../impressum/">Impressum</a>
     <a id="f-datenschutz" href="../datenschutz/">Datenschutz</a>
   </div>

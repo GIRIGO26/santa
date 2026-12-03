@@ -264,6 +264,39 @@ button { cursor: pointer; }
 /* Above the greeting the result is one slim row: what is left out here is shown after the next round. */
 .gruss:not(.kurz) .bilanz-rang, .gruss:not(.kurz) .bilanz-hinweis span, .gruss:not(.kurz) .aktionen .neu span { display: none; }
 .gruss:not(.kurz) .bilanz-hinweis { flex-basis: auto; }
+/* One line under the score says where the player stands and leads to the leaderboard: the list itself and the
+   field for entering lie below the fold, on a phone below the greeting. */
+.zur-liste {
+  flex-basis: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 8px;
+  padding: 8px 14px 9px 16px;
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  background: rgba(217, 183, 108, 0.1);
+  color: var(--cream);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.zur-liste span { grid-column: 1; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+.zur-liste strong { grid-column: 1; font-weight: 500; font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; }
+.zur-liste::after { content: "›"; grid-column: 2; grid-row: 1 / span 2; font-size: 26px; line-height: 1; color: var(--gold); }
+/* Whoever follows that line wants the list: on a phone the sheet then reaches up to the logo, and what scrolls
+   up fades out below it. Beside the gift, on a wide screen, the column is as tall as the window anyway. */
+@media (max-width: 899px) {
+  .gruss.weit {
+    max-height: calc(100% - 200px);
+    background: var(--veil);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40px);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 40px);
+  }
+}
 /* From the second round on the result stands alone: large and centred. */
 .gruss.kurz .bilanz { flex-direction: column; text-align: center; gap: 8px; margin-bottom: 8px; }
 .gruss.kurz .bilanz .sterne { gap: 10px; }
@@ -272,6 +305,17 @@ button { cursor: pointer; }
 .gruss.kurz .botschaft { margin-top: 22px; }
 .gruss.kurz .aktionen { justify-content: center; text-align: center; }
 .gruss.kurz .aktionen .neu { align-items: center; }
+/* With a leaderboard, a phone has no room for that: the buttons below take half the sheet. The result stays one
+   slim row there, the line that leads to the list follows at once, and rank and goal come after it. */
+@media (max-width: 899px) {
+  .gruss.kurz.mit-liste:not(.weit) { max-height: 67%; }
+  .gruss.kurz.mit-liste .bilanz { flex-direction: row; text-align: left; gap: 4px 14px; margin-bottom: 14px; }
+  .gruss.kurz.mit-liste .bilanz .sterne { gap: 4px; }
+  .gruss.kurz.mit-liste .bilanz .sterne i { width: 24px; height: 24px; }
+  .gruss.kurz.mit-liste .bilanz-punkte strong { font-size: 32px; }
+  .gruss.kurz.mit-liste .zur-liste { order: 1; margin-bottom: 6px; }
+  .gruss.kurz.mit-liste .bilanz-rang, .gruss.kurz.mit-liste .bilanz-hinweis { order: 2; }
+}
 .knopf-gold {
   border: 0;
   border-radius: 999px;
@@ -782,6 +826,7 @@ fieldset.feld { border: 0; margin: 0; padding: 0; }
         <p class="bilanz-punkte"><strong id="bilanz-punkte"></strong> Punkte</p>
         <p class="bilanz-rang" id="bilanz-rang"></p>
         <p class="bilanz-hinweis" id="bilanz-hinweis"></p>
+        <button class="zur-liste" type="button" id="zur-liste" hidden><span>Bestenliste</span><strong></strong></button>
       </div>
       <div class="botschaft" id="botschaft">
         <p class="fuer" id="gruss-fuer"></p>
