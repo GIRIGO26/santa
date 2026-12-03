@@ -27,9 +27,9 @@ Die Adresse ohne Zusatz öffnet die Angebotsseite. Jeder Link mit Firma, Namen o
 
 | Was | Link |
 |---|---|
-| Vorschau mit Bestenliste und eigenem Preis | `https://www.santa.leia-ai.de/?marke=Müller+GmbH&farbe=7a1422&liste=1&preis=Ein+Abendessen+mit+dem+Chef#Thomas-Müller` |
+| Vorschau mit eigenem Preis für Platz 1 | `https://www.santa.leia-ai.de/?marke=Müller+GmbH&farbe=7a1422&preis=Ein+Abendessen+mit+dem+Chef#Thomas-Müller` |
 | Angebotsseite mit Film, Vorschau, Bestenliste, Paketen und Bestellung | `https://www.santa.leia-ai.de/angebot/` |
-| Vorschau für eine Firma, ohne Datei | `https://www.santa.leia-ai.de/?marke=Müller+GmbH&farbe=7a1422#Thomas-Müller` |
+| Vorschau für eine Firma, ohne Datei (mit Beispiel-Bestenliste) | `https://www.santa.leia-ai.de/?marke=Müller+GmbH&farbe=7a1422#Thomas-Müller` |
 | Viele Vorschau-Links, fertige Nachrichten und Erinnerungen aus einer Liste | `https://www.santa.leia-ai.de/akquise/` |
 | Linkliste für einen Kunden (Namen hinein, persönliche Links heraus, QR-Code) | `https://www.santa.leia-ai.de/links/?beispiel` |
 
@@ -38,9 +38,12 @@ Die Adresse ohne Zusatz öffnet die Angebotsseite. Jeder Link mit Firma, Namen o
   wird erst, wenn der Gruß gefällt. Die Texte kommen beim Bauen aus den Angaben des Anbieters (`macher`).
 - Eine Vorschau trägt an der Ecke des Logos dauerhaft das Wort „Vorschau“ und zeigt statt eines Logos einen
   Schriftzug mit dem Anfangsbuchstaben der Firma.
-- Die Liste im Akquise-Werkzeug: eine Zeile pro Firma, `Firma; Farbe; Empfänger; E-Mail; Telefon` (nur die
-  Firma muss dastehen). Sie bleibt im Browser. Fremde Firmen erst anrufen: Werbung per E-Mail ist nur erlaubt,
-  wenn der Empfänger vorher zugestimmt hat.
+- Jede Vorschau zeigt die Bestenliste, als Beispiel mit erfundenen Namen. `&preis=Text` nennt, was Platz 1
+  gewinnt; ohne das steht ein erfundener Preis da, gekennzeichnet als „zum Beispiel“. `&liste=0` lässt sie weg.
+- Die Liste im Akquise-Werkzeug: eine Zeile pro Firma, `Firma; Farbe; Empfänger; E-Mail; Telefon` (Firma und
+  Empfänger müssen dastehen: Ohne den Namen des Empfängers gibt es keinen Link). Sie bleibt im Browser. Die
+  erste Nachricht nennt die Preise und den Bestellschluss. Fremde Firmen erst anrufen: Werbung per E-Mail ist
+  nur erlaubt, wenn der Empfänger vorher zugestimmt hat.
 - Soll unter jedem Gruß ein Link zum Angebot stehen, eine Datei `angebot.json` neben `index.html` anlegen:
   `{ "seite": "https://..." }`. Eine Firma schaltet ihn mit `"werbung": false` in ihrer Datei ab.
 
@@ -125,7 +128,8 @@ Das Logo selbst muss trotzdem in den Ordner `firmen` hochgeladen werden.
 
 Auf dem Handy ist „Jetzt auf dem Tisch auspacken“ der Hauptknopf, darunter steht „Auf dem Handy auspacken“.
 Der Hauptknopf öffnet die Kamera (Kamera und Bewegungssensor erlauben) und packt dann von selbst aus. Das
-Geschenk steht immer im Bild: Wer sich wegdreht, zieht es mit. Ohne Kamera-Erlaubnis geht es normal weiter.
+Geschenk steht fest im Raum: Das Handy lässt sich schwenken, bis die Szene fast aus dem Bild ist, und erst wer
+sich weiter wegdreht, zieht sie mit. Ohne Kamera-Erlaubnis geht es normal weiter.
 
 Die Angebotsseite zeigt das in einem kurzen Film (`angebot/bilder/tisch.mp4`). Er ist aus dem Gruß im
 Tischmodus aufgenommen, der Schreibtisch darin ist nachgebaut. Eine echte Bildschirmaufnahme vom Handy kann

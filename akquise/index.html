@@ -76,6 +76,8 @@ li.erledigt { border-color: var(--done); opacity: 0.7; }
 .firma { font-weight: 600; overflow-wrap: anywhere; }
 .wer { color: var(--cream-soft); font-size: 14px; overflow-wrap: anywhere; }
 .stand { color: var(--done); font-size: 13px; }
+.namenlos .wer { color: var(--gold-light); }
+.fehlt { margin: 0; font-size: 14px; line-height: 1.45; color: var(--cream-soft); overflow-wrap: anywhere; }
 label.haken { display: flex; align-items: center; gap: 8px; align-self: end; min-height: 46px; margin: 16px 0 0; font-size: 14px; color: var(--cream); }
 label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--gold); }
 .link { display: block; margin: 8px 0 0; font-size: 13px; color: var(--cream-soft); overflow-wrap: anywhere; }
@@ -109,11 +111,12 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
   <label for="signatur">Signatur (Geschäftsbriefe brauchen Firma, Sitz, Registergericht und Nummer, Geschäftsführer)</label>
   <textarea id="signatur" class="kurz" spellcheck="false" placeholder="Muster UG (haftungsbeschränkt) · Musterstraße 1 · 12345 Musterstadt&#10;Amtsgericht Musterstadt, HRB 12345 · Geschäftsführer: Max Muster"></textarea>
 
-  <label for="liste">Liste: Firma; Farbe; Empfänger; E-Mail; Telefon (nur die Firma muss dastehen)</label>
-  <textarea id="liste" spellcheck="false" placeholder="Müller GmbH; #7a1422; Thomas Müller; t.mueller@example.com; +49 89 123456&#10;Bäckerei Sonne; grün; Frau Sonne&#10;Autohaus Weber"></textarea>
+  <label for="liste">Liste: Firma; Farbe; Empfänger; E-Mail; Telefon (Firma und Empfänger müssen dastehen)</label>
+  <textarea id="liste" spellcheck="false" placeholder="Müller GmbH; #7a1422; Thomas Müller; t.mueller@example.com; +49 89 123456&#10;Bäckerei Sonne; grün; Frau Sonne&#10;Autohaus Weber; Karin Weber"></textarea>
   <p class="leise">Farbe als Wert (#1f4da7) oder als Wort: rot, bordeaux, blau, nachtblau, grün, tannengrün, petrol, türkis, orange,
-    gelb, lila, pink, grau, schwarz. Ohne Farbe wird eine passende gewählt. Mit E-Mail-Adresse trägt der Knopf „E-Mail“ den
-    Empfänger gleich ein, mit Telefonnummer gibt es den Knopf „Anrufen“.</p>
+    gelb, lila, pink, grau, schwarz. Ohne Farbe wird eine passende gewählt. Der Name des Empfängers steht auf dem Geschenk
+    und in der Anrede: Ohne ihn gibt es keinen Link. Jede Vorschau zeigt auch die Bestenliste, als Beispiel mit erfundenen
+    Namen. Mit E-Mail-Adresse trägt der Knopf „E-Mail“ den Empfänger gleich ein, mit Telefonnummer gibt es den Knopf „Anrufen“.</p>
   <div class="reihe">
     <button type="button" id="datei-knopf">Liste aus Datei laden</button>
     <input id="datei" type="file" accept=".txt,.csv,text/plain,text/csv" hidden>
@@ -158,30 +161,41 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
   };
   // Without a colour in the list, one of these is taken: always the same one for the same company.
   var FALLBACK = ['#7a1422', '#0f3d2e', '#14274f', '#0d5560'];
+  // What the offer page says about prices and the last day for orders. The check of this tool compares both with
+  // the offer page (build/akquise.mjs), so a message never names a price the page does not.
+  var DEADLINE = '18. Dezember';
+  var PRICES = {
+    sie: 'Der Gruß kostet einmalig 290, 490 oder 990 € netto, je nach Umfang, egal an wie viele Kunden Sie ihn schicken.',
+    du: 'Der Gruß kostet einmalig 290, 490 oder 990 € netto, je nach Umfang, egal an wie viele Kunden ihr ihn schickt.',
+  };
   // Two messages in two forms of address: the first one, and the reminder for those who got it.
   var TEMPLATES = {
     sie: '{anrede},\n\nder Weihnachtsgruß von {firma} ist schon fertig. Bitte nicht schütteln:\n{link}\n\n'
-      + 'So könnten Ihre Kunden dieses Jahr Post von Ihnen bekommen: mit Ihrem Logo, Ihrem Team als Schneemännern '
-      + 'und Ihrem Text. Das läuft im Browser auf dem Handy, ohne App.\n\n'
-      + 'Sie zahlen erst, wenn Ihnen Ihr fertiger Gruß gefällt. Bestellschluss für dieses Jahr ist der 18. Dezember.\n\n'
+      + 'So könnten Ihre Kunden dieses Jahr Post von Ihnen bekommen: mit Ihrem Logo, Ihrem Team als Schneemännern, '
+      + 'Ihrem Text und, wenn Sie mögen, einer Bestenliste mit Ihrem Preis für Platz 1. Das läuft im Browser auf dem '
+      + 'Handy, ohne App.\n\n'
+      + PRICES.sie + ' Sie zahlen erst, wenn Ihnen Ihr fertiger Gruß gefällt. Bestellschluss für dieses Jahr ist der '
+      + DEADLINE + '.\n\n'
       + 'Wenn er Ihnen gefällt, antworten Sie einfach kurz.\n\nViele Grüße\n{absender}\n{signatur}',
     du: '{anrede},\n\nich habe den Weihnachtsgruß von {firma} schon mal gebaut. Bitte nicht schütteln:\n{link}\n\n'
-      + 'So könnten eure Kunden dieses Jahr Post von euch bekommen: mit eurem Logo, eurem Team als Schneemännern '
-      + 'und eurem Text. Läuft im Browser auf dem Handy, ohne App.\n\n'
-      + 'Ihr zahlt erst, wenn euch euer fertiger Gruß gefällt. Bestellschluss für dieses Jahr ist der 18. Dezember.\n\n'
+      + 'So könnten eure Kunden dieses Jahr Post von euch bekommen: mit eurem Logo, eurem Team als Schneemännern, '
+      + 'eurem Text und, wenn ihr mögt, einer Bestenliste mit eurem Preis für Platz 1. Läuft im Browser auf dem '
+      + 'Handy, ohne App.\n\n'
+      + PRICES.du + ' Ihr zahlt erst, wenn euch euer fertiger Gruß gefällt. Bestellschluss für dieses Jahr ist der '
+      + DEADLINE + '.\n\n'
       + 'Wenn er dir gefällt, schreib mir einfach kurz.\n\nViele Grüße\n{absender}\n{signatur}',
     'sie-erinnerung': '{anrede},\n\nkurz nachgefragt: Haben Sie den Weihnachtsgruß von {firma} schon ausgepackt?\n{link}\n\n'
-      + 'Bestellschluss für dieses Jahr ist der 18. Dezember. Sie zahlen erst, wenn Ihnen Ihr fertiger Gruß gefällt.\n\n'
+      + 'Bestellschluss für dieses Jahr ist der ' + DEADLINE + '. Sie zahlen erst, wenn Ihnen Ihr fertiger Gruß gefällt.\n\n'
       + 'Falls es für dieses Jahr nicht passt, genügt ein kurzes Nein. Dann melde ich mich nicht noch einmal.\n\n'
       + 'Viele Grüße\n{absender}\n{signatur}',
     'du-erinnerung': '{anrede},\n\nkurz nachgefragt: Hast du den Weihnachtsgruß von {firma} schon ausgepackt?\n{link}\n\n'
-      + 'Bestellschluss für dieses Jahr ist der 18. Dezember. Ihr zahlt erst, wenn euch euer fertiger Gruß gefällt.\n\n'
+      + 'Bestellschluss für dieses Jahr ist der ' + DEADLINE + '. Ihr zahlt erst, wenn euch euer fertiger Gruß gefällt.\n\n'
       + 'Falls es für dieses Jahr nicht passt, sag kurz Bescheid. Dann frage ich nicht noch einmal nach.\n\n'
       + 'Viele Grüße\n{absender}\n{signatur}',
   };
   var SUBJECTS = {
     erste: 'Der Weihnachtsgruß von {firma} ist fertig (bitte nicht schütteln)',
-    erinnerung: 'Noch bis 18. Dezember: der Weihnachtsgruß von {firma}',
+    erinnerung: 'Noch bis ' + DEADLINE + ': der Weihnachtsgruß von {firma}',
   };
   var el = function (id) { return document.getElementById(id); };
   // erledigt: when the first message went out, erinnert: when the reminder did. Each per company and recipient.
@@ -259,7 +273,8 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
       var link = new URL(base);
       link.searchParams.set('marke', company);
       link.searchParams.set('farbe', colour.slice(1));
-      var address = link.href + (recipient ? '#' + nameInLink(recipient) : '');
+      // A preview is for one person: without the name of whoever is addressed there is no link to send.
+      var address = recipient ? link.href + '#' + nameInLink(recipient) : '';
       rows.push({ company: company, recipient: recipient, colour: colour, link: address, email: email, phone: phone, key: company + '|' + recipient });
     });
   }
@@ -340,7 +355,8 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
       company.textContent = row.company;
       var who = document.createElement('div');
       who.className = 'wer';
-      who.textContent = (row.recipient ? 'für ' + row.recipient : 'ohne Namen auf dem Geschenk') + (row.email ? ' · ' + row.email : '');
+      who.textContent = (row.recipient ? 'für ' + row.recipient : 'Name des Empfängers fehlt') + (row.email ? ' · ' + row.email : '');
+      item.classList.toggle('namenlos', !row.link);
       var status = document.createElement('div');
       status.className = 'stand';
       status.textContent = statusOf(row);
@@ -359,6 +375,18 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
       tick.append(box, document.createTextNode(reminder ? 'erinnert' : 'verschickt'));
       head.append(swatch, names, tick);
 
+      var actions = document.createElement('div');
+      actions.className = 'reihe';
+      if (row.phone) actions.append(linkTo('Anrufen', 'tel:' + row.phone.replace(/[^+\d]/g, '')));
+      if (!row.link) {
+        // Nothing to send yet. A call is how the name is found out, so that button stays.
+        var missing = document.createElement('p');
+        missing.className = 'fehlt';
+        missing.textContent = 'Ohne Namen gibt es keinen Link. In der Liste ergänzen: ' + row.company + '; Farbe; Vorname Nachname';
+        item.append(head, missing, actions);
+        list.appendChild(item);
+        return;
+      }
       var address = document.createElement('span');
       address.className = 'link';
       address.textContent = row.link;
@@ -367,9 +395,6 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
       var subject = SUBJECTS[reminder ? 'erinnerung' : 'erste'].replace('{firma}', row.company);
       var mail = 'mailto:' + encodeURIComponent(row.email).replace(/%40/g, '@')
         + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
-      var actions = document.createElement('div');
-      actions.className = 'reihe';
-      if (row.phone) actions.append(linkTo('Anrufen', 'tel:' + row.phone.replace(/[^+\d]/g, '')));
       actions.append(
         linkTo('Ansehen', row.link, true),
         linkTo('E-Mail', mail),
@@ -381,8 +406,14 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
       list.appendChild(item);
     });
     el('zahl').hidden = !rows.length;
-    var what = reminder ? (due.length === 1 ? 'Erinnerung' : 'Erinnerungen') : (due.length === 1 ? 'Vorschau' : 'Vorschauen');
-    el('zahl').textContent = shown.length === due.length ? due.length + ' ' + what : shown.length + ' von ' + due.length + ' ' + what;
+    // Counted is what can be sent: the rows with a link. Rows without a name are named beside that.
+    var sendable = function (row) { return Boolean(row.link); };
+    var all = due.filter(sendable).length;
+    var open = shown.filter(sendable).length;
+    var nameless = due.length - all;
+    var what = reminder ? (all === 1 ? 'Erinnerung' : 'Erinnerungen') : (all === 1 ? 'Vorschau' : 'Vorschauen');
+    el('zahl').textContent = (shown.length === due.length ? all + ' ' + what : open + ' von ' + all + ' ' + what)
+      + (nameless ? ' · bei ' + nameless + (nameless === 1 ? ' Firma' : ' Firmen') + ' fehlt der Name' : '');
     if (!rows.length) say('Die Liste ist leer.');
     else if (reminder && !due.length) say('Noch keine Firma hat den Haken „verschickt“.');
   }
@@ -437,7 +468,8 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
     var cell = function (text) { return '"' + String(text).replace(/"/g, '""') + '"'; };
     var day = function (mark) { return mark > 1 ? new Date(mark).toLocaleDateString('de-DE') : mark ? 'ja' : ''; };
     var table = [['Firma', 'Empfänger', 'E-Mail', 'Telefon', 'Link', 'Nachricht', 'Verschickt', 'Erinnert'].join('\t')].concat(rows.map(function (row) {
-      return [row.company, row.recipient, row.email, row.phone, row.link, fill(template, row), day(saved.erledigt[row.key]), day(saved.erinnert[row.key])].map(cell).join('\t');
+      var message = row.link ? fill(template, row) : '';
+      return [row.company, row.recipient, row.email, row.phone, row.link, message, day(saved.erledigt[row.key]), day(saved.erinnert[row.key])].map(cell).join('\t');
     })).join('\n');
     copy(table, 'Tabelle kopiert: in Excel oder Google Tabellen einfügen.');
   });
