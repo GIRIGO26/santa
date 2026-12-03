@@ -50,6 +50,12 @@ Die Adresse ohne Zusatz öffnet die Angebotsseite. Jeder Link mit Firma, Namen o
 - Ein Link kann Zeilen für die Liste, Absender und Signatur ins Werkzeug mitbringen:
   `.../akquise/#anrede=sie&absender=...&signatur=...&liste=...`. Was hinter dem „#“ steht,
   erreicht keinen Server. Das Werkzeug fragt, bevor es etwas übernimmt; was in der Liste steht, bleibt.
+- Eine verschickte Vorschau zählt je Firma mit, ob sie geöffnet, ausgepackt und eine Runde zu Ende gespielt
+  wurde. Der Server erfährt dabei nur den Firmennamen aus dem Link und den Schritt. Nicht gezählt werden echte
+  Grüße, Vorschauen von der Angebotsseite, das Gerät mit der eigenen Liste im Akquise-Werkzeug und Programme,
+  die den Link öffnen. Das Akquise-Werkzeug zeigt die Zähler, wenn es einmal mit
+  `.../akquise/#zaehler=<Schlüssel>` geöffnet wurde. Die Tabelle dazu:
+  `supabase/migrations/20261203120000_vorschau_zaehlen.sql` (im SQL Editor von Supabase einfügen und ausführen).
 - Soll unter jedem Gruß ein Link zum Angebot stehen, eine Datei `angebot.json` neben `index.html` anlegen:
   `{ "seite": "https://..." }`. Eine Firma schaltet ihn mit `"werbung": false` in ihrer Datei ab.
 

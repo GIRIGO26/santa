@@ -76,6 +76,10 @@ li.erledigt { border-color: var(--done); opacity: 0.7; }
 .firma { font-weight: 600; overflow-wrap: anywhere; }
 .wer { color: var(--cream-soft); font-size: 14px; overflow-wrap: anywhere; }
 .stand { color: var(--done); font-size: 13px; }
+.zaehlung { color: var(--cream-soft); font-size: 13px; }
+.zaehlung.warm { color: var(--gold-light); font-weight: 600; }
+.zaehler { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 4px; }
+.zaehler p { margin: 0; font-size: 14px; color: var(--cream); }
 .namenlos .wer { color: var(--gold-light); }
 .fehlt { margin: 0; font-size: 14px; line-height: 1.45; color: var(--cream-soft); overflow-wrap: anywhere; }
 label.haken { display: flex; align-items: center; gap: 8px; align-self: end; min-height: 46px; margin: 16px 0 0; font-size: 14px; color: var(--cream); }
@@ -158,6 +162,10 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
   <p id="meldung" role="status"></p>
 
   <h2 id="zahl" hidden></h2>
+  <div id="zaehler" class="zaehler" hidden>
+    <p id="zaehler-text" role="status"></p>
+    <button type="button" id="zaehler-laden">Zähler neu laden</button>
+  </div>
   <ol id="ergebnis"></ol>
 </main>
 
@@ -228,7 +236,8 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
   };
   var el = function (id) { return document.getElementById(id); };
   // erledigt: when the first message went out, erinnert: when the reminder did. Each per company and recipient.
-  var saved = { absender: '', signatur: '', anrede: 'sie', liste: '', vorlagen: {}, erledigt: {}, erinnert: {}, offen: false };
+  // zaehler: the key that reads how far each preview got. It comes with a link and is kept in this browser only.
+  var saved = { absender: '', signatur: '', anrede: 'sie', liste: '', vorlagen: {}, erledigt: {}, erinnert: {}, offen: false, zaehler: '' };
   try { Object.assign(saved, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (error) { /* storage is optional */ }
   var keep = function () { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (error) { /* optional */ } };
   var rows = [];
@@ -360,6 +369,83 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
     return parts.join(' · ');
   }
 
+  // --- How far each preview got ------------------------------------------------------------------------------
+  // The greeting counts per company when a preview is opened, unwrapped and played (src/count.js). With the key,
+  // this tool fetches those counts. The list itself stays here: only the key goes to the server.
+  // counts: by company name in lower case, or null while there is nothing to show. countNote: why there is nothing.
+  var counts = null;
+  var countNote = '';
+  var brandKey = function (company) { return company.replace(/\s+/g, ' ').trim().toLowerCase(); };
+  var countOf = function (row) { return counts && (counts[brandKey(row.company)] || { geoeffnet: 0, ausgepackt: 0, gespielt: 0, zuletzt: '' }); };
+  // "heute, 14:32" or "3.12., 14:32".
+  function moment(mark, withYear) {
+    var date = new Date(mark);
+    var time = date.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+    if (withYear) return date.toLocaleDateString('de-DE') + ', ' + time;
+    var today = date.toDateString() === new Date().toDateString();
+    return (today ? 'heute' : date.toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' })) + ', ' + time;
+  }
+  function countLine(row) {
+    var seen = countOf(row);
+    if (!seen.geoeffnet && !seen.ausgepackt && !seen.gespielt) return 'noch nicht geöffnet';
+    // A step nobody took is left out, so the line stays short on a phone.
+    var parts = [[seen.geoeffnet, 'geöffnet'], [seen.ausgepackt, 'ausgepackt'], [seen.gespielt, 'gespielt']]
+      .filter(function (part) { return part[0] > 0; }).map(function (part) { return part[0] + '× ' + part[1]; });
+    return parts.concat('zuletzt ' + moment(seen.zuletzt)).join(' · ');
+  }
+  // The line above the list: how many of the previews that can be sent were opened, unwrapped and played.
+  function paintCounts() {
+    el('zaehler').hidden = !saved.zaehler || !rows.length;
+    if (!counts) { el('zaehler-text').textContent = countNote; return; }
+    var sendable = rows.filter(function (row) { return Boolean(row.link); });
+    var reached = function (step) { return sendable.filter(function (row) { return countOf(row)[step] > 0; }).length; };
+    el('zaehler-text').textContent = 'Geöffnet: ' + reached('geoeffnet') + ' von ' + sendable.length
+      + ' · ausgepackt: ' + reached('ausgepackt') + ' · gespielt: ' + reached('gespielt');
+  }
+  // Where the counts are kept: the file beside the greeting names the server and its public key.
+  function countServer() {
+    return fetch(new URL('../angebot.json', location.href), { cache: 'no-cache' }).then(function (response) {
+      return response.ok ? response.json() : null;
+    }).then(function (found) {
+      var service = found && found.bestenliste;
+      if (!service || typeof service.url !== 'string' || typeof service.schluessel !== 'string') return null;
+      // A web address, or for checks a path on this same server.
+      var url = /^https:\/\/[a-z0-9.-]+$/i.test(service.url) ? service.url
+        : /^\/[\w/-]*$/.test(service.url) ? location.origin + service.url.replace(/\/$/, '') : '';
+      return url ? { url: url, key: service.schluessel } : null;
+    });
+  }
+  function loadCounts() {
+    if (!saved.zaehler) return;
+    var refused = false;
+    countServer().then(function (server) {
+      if (!server) throw new Error('kein Server');
+      return fetch(server.url + '/rest/v1/rpc/vorschau_stand', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', apikey: server.key }, body: JSON.stringify({ schluessel: saved.zaehler }),
+      });
+    }).then(function (response) {
+      return response.json().catch(function () { return null; }).then(function (answer) {
+        refused = !response.ok && Boolean(answer) && answer.message === 'nicht_erlaubt';
+        if (!response.ok || !answer || !Array.isArray(answer.vorschauen)) throw new Error('keine Antwort');
+        return answer.vorschauen;
+      });
+    }).then(function (found) {
+      counts = {};
+      found.forEach(function (entry) {
+        var key = brandKey(String(entry.name || ''));
+        var sum = counts[key] || (counts[key] = { geoeffnet: 0, ausgepackt: 0, gespielt: 0, zuletzt: '' });
+        ['geoeffnet', 'ausgepackt', 'gespielt'].forEach(function (step) { sum[step] += Number(entry[step]) || 0; });
+        if (typeof entry.zuletzt === 'string' && (!sum.zuletzt || Date.parse(entry.zuletzt) > Date.parse(sum.zuletzt))) sum.zuletzt = entry.zuletzt;
+      });
+      countNote = '';
+    }, function () {
+      counts = null;
+      countNote = refused ? 'Der Schlüssel für die Zähler passt nicht.' : 'Die Zähler sind gerade nicht erreichbar.';
+    }).then(function () {
+      if (el('liste').value.trim()) show(); else paintCounts();
+    });
+  }
+
   function show() {
     read();
     var list = el('ergebnis');
@@ -391,6 +477,13 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
       status.className = 'stand';
       status.textContent = statusOf(row);
       names.append(company, who, status);
+      if (counts && row.link) {
+        var count = document.createElement('div');
+        count.className = 'zaehlung';
+        count.classList.toggle('warm', countOf(row).ausgepackt > 0);
+        count.textContent = countLine(row);
+        names.append(count);
+      }
       var tick = document.createElement('label');
       tick.className = 'fertig';
       var box = document.createElement('input');
@@ -444,6 +537,7 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
     var what = reminder ? (all === 1 ? 'Erinnerung' : 'Erinnerungen') : (all === 1 ? 'Vorschau' : 'Vorschauen');
     el('zahl').textContent = (shown.length === due.length ? all + ' ' + what : open + ' von ' + all + ' ' + what)
       + (nameless ? ' · bei ' + nameless + (nameless === 1 ? ' Firma' : ' Firmen') + ' fehlt der Name' : '');
+    paintCounts();
     if (!rows.length) say('Die Liste ist leer.');
     else if (reminder && !due.length) say('Noch keine Firma hat den Haken „verschickt“.');
   }
@@ -469,6 +563,8 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
   el('vorlage').addEventListener('input', function () { saved.vorlagen[templateKey()] = el('vorlage').value; keep(); });
   el('vorlage-neu').addEventListener('click', function () { delete saved.vorlagen[templateKey()]; keep(); useTemplate(); });
   el('erzeugen').addEventListener('click', show);
+  el('zaehler-laden').addEventListener('click', loadCounts);
+  loadCounts();
 
   // A list from a file: one company per line, as in the field. Ticks stay, they belong to company and recipient.
   el('datei-knopf').addEventListener('click', function () { el('datei').click(); });
@@ -491,8 +587,9 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
     reader.readAsArrayBuffer(file);
   });
 
-  // A link can bring rows for the list, the sender and the signature along, behind the "#": that part of an address never
-  // reaches a server. Nothing of it is taken over without a yes, because the signature goes out under every message.
+  // A link can bring rows for the list, the sender, the signature and the key for the counts along, behind the "#": that
+  // part of an address never reaches a server. Nothing of it is taken over without a yes, because the signature goes out
+  // under every message.
   // The question stands on the page, not in a dialog of the browser: browsers inside other apps swallow those.
   (function takeOver() {
     if (location.hash.length < 2) return;
@@ -508,14 +605,18 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
       return offered.filter(function (line, index) { return line && present.indexOf(line) < 0 && offered.indexOf(line) === index; });
     };
     var count = missing().length;
-    if (!count && !sender && !signature) return;
+    var countKey = (given.get('zaehler') || '').trim();
+    if (!/^[\w-]{16,100}$/.test(countKey) || countKey === saved.zaehler) countKey = '';
+    if (!count && !sender && !signature && !countKey) return;
     var brought = [];
     if (count) brought.push((count === 1 ? '1 Zeile' : count + ' Zeilen') + ' für die Liste');
     if (sender) brought.push('den Absender „' + sender + '“');
+    if (countKey) brought.push('den Schlüssel für die Zähler');
     if (signature) brought.push('diese Signatur:\n' + signature);
     el('mitgebracht-text').textContent = ('Dieser Link bringt mit: ' + brought.join(', ') + '\n\n'
       + (count ? 'Die Zeilen kommen oben in die Liste, was dort steht, bleibt. ' : '')
-      + (sender || signature ? 'Absender und Signatur werden ersetzt.' : '')).trim();
+      + (sender || signature ? 'Absender und Signatur werden ersetzt. ' : '')
+      + (countKey ? 'Mit dem Schlüssel zeigt die Liste, welche Vorschau geöffnet, ausgepackt und gespielt wurde.' : '')).trim();
     el('mitgebracht').hidden = false;
     el('mitgebracht-nein').addEventListener('click', function () { el('mitgebracht').hidden = true; });
     el('mitgebracht-ja').addEventListener('click', function () {
@@ -530,9 +631,11 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
       saved.absender = el('absender').value;
       saved.signatur = el('signatur').value;
       saved.anrede = el('anrede').value;
+      if (countKey) saved.zaehler = countKey;
       keep();
       useTemplate();
       show();
+      if (countKey) loadCounts();
       el('zahl').scrollIntoView({ block: 'start' });
     });
   })();
@@ -543,9 +646,16 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
     var template = el('vorlage').value;
     var cell = function (text) { return '"' + String(text).replace(/"/g, '""') + '"'; };
     var day = function (mark) { return mark > 1 ? new Date(mark).toLocaleDateString('de-DE') : mark ? 'ja' : ''; };
-    var table = [['Firma', 'Empfänger', 'E-Mail', 'Telefon', 'Link', 'Nachricht', 'Verschickt', 'Erinnert'].join('\t')].concat(rows.map(function (row) {
+    var heads = ['Firma', 'Empfänger', 'E-Mail', 'Telefon', 'Link', 'Nachricht', 'Verschickt', 'Erinnert'];
+    // With the counts loaded, the table says how far each preview got.
+    if (counts) heads.push('Geöffnet', 'Ausgepackt', 'Gespielt', 'Zuletzt');
+    var table = [heads.join('\t')].concat(rows.map(function (row) {
       var message = row.link ? fill(template, row) : '';
-      return [row.company, row.recipient, row.email, row.phone, row.link, message, day(saved.erledigt[row.key]), day(saved.erinnert[row.key])].map(cell).join('\t');
+      var cells = [row.company, row.recipient, row.email, row.phone, row.link, message];
+      cells.push(day(saved.erledigt[row.key]), day(saved.erinnert[row.key]));
+      var seen = countOf(row);
+      if (seen) cells.push(seen.geoeffnet, seen.ausgepackt, seen.gespielt, seen.zuletzt ? moment(seen.zuletzt, true) : '');
+      return cells.map(cell).join('\t');
     })).join('\n');
     copy(table, 'Tabelle kopiert: in Excel oder Google Tabellen einfügen.');
   });
