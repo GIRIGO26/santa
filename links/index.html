@@ -2416,6 +2416,15 @@ var qrcode = function() {
     if (!key && (name === 'firma' ? value : value === '' ? name : '')) key = (name === 'firma' ? value : name).toLowerCase().replace(/[^a-z0-9-]/g, '');
   });
   el('gruss').value = site.href + (key ? '?' + key : '');
+  // On a site whose bare address opens another page ("start" in angebot.json), the greeting without a company has
+  // the address .../?gruss
+  if (!key) {
+    fetch('../angebot.json', { cache: 'no-cache' }).then(function (response) { return response.ok ? response.json() : null; }).then(function (found) {
+      if (!found || !found.start || el('gruss').value !== site.href) return;
+      el('gruss').value = site.href + '?gruss';
+      if (rows.length) show(); else drawCode();
+    }).catch(function () { /* no such file: the bare address is the greeting */ });
+  }
 
   // One hyphen in the address is a space, two hyphens are a real hyphen.
   function nameInLink(name) {

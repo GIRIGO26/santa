@@ -74,7 +74,10 @@ li.erledigt { border-color: var(--done); opacity: 0.7; }
 .kopfzeile { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .farbe { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--hair-soft); }
 .firma { font-weight: 600; overflow-wrap: anywhere; }
-.wer { color: var(--cream-soft); font-size: 14px; }
+.wer { color: var(--cream-soft); font-size: 14px; overflow-wrap: anywhere; }
+.stand { color: var(--done); font-size: 13px; }
+label.haken { display: flex; align-items: center; gap: 8px; align-self: end; min-height: 46px; margin: 16px 0 0; font-size: 14px; color: var(--cream); }
+label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--gold); }
 .link { display: block; margin: 8px 0 0; font-size: 13px; color: var(--cream-soft); overflow-wrap: anywhere; }
 .fertig { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--cream-soft); white-space: nowrap; }
 .fertig input { width: 20px; height: 20px; accent-color: var(--done); }
@@ -87,6 +90,7 @@ li.erledigt { border-color: var(--done); opacity: 0.7; }
   <h1>Vorschau-Links für die Akquise</h1>
   <p class="leise">Eine Zeile pro Firma. Daraus wird für jede ein Gruß in ihrem Namen und ihrer Farbe, mit dem Namen des
     Empfängers auf dem Geschenk, und dazu die fertige Nachricht. Nichts davon verlässt diesen Browser.</p>
+  <p class="leise">Fremde Firmen erst anrufen: Werbung per E-Mail ist nur erlaubt, wenn der Empfänger vorher zugestimmt hat.</p>
 
   <div class="zwei">
     <div>
@@ -105,10 +109,15 @@ li.erledigt { border-color: var(--done); opacity: 0.7; }
   <label for="signatur">Signatur (Geschäftsbriefe brauchen Firma, Sitz, Registergericht und Nummer, Geschäftsführer)</label>
   <textarea id="signatur" class="kurz" spellcheck="false" placeholder="Muster UG (haftungsbeschränkt) · Musterstraße 1 · 12345 Musterstadt&#10;Amtsgericht Musterstadt, HRB 12345 · Geschäftsführer: Max Muster"></textarea>
 
-  <label for="liste">Liste: Firma; Farbe; Empfänger (Farbe und Empfänger dürfen fehlen)</label>
-  <textarea id="liste" spellcheck="false" placeholder="Müller GmbH; #7a1422; Thomas Müller&#10;Bäckerei Sonne; grün; Frau Sonne&#10;Autohaus Weber"></textarea>
+  <label for="liste">Liste: Firma; Farbe; Empfänger; E-Mail; Telefon (nur die Firma muss dastehen)</label>
+  <textarea id="liste" spellcheck="false" placeholder="Müller GmbH; #7a1422; Thomas Müller; t.mueller@example.com; +49 89 123456&#10;Bäckerei Sonne; grün; Frau Sonne&#10;Autohaus Weber"></textarea>
   <p class="leise">Farbe als Wert (#1f4da7) oder als Wort: rot, bordeaux, blau, nachtblau, grün, tannengrün, petrol, türkis, orange,
-    gelb, lila, pink, grau, schwarz. Ohne Farbe wird eine passende gewählt.</p>
+    gelb, lila, pink, grau, schwarz. Ohne Farbe wird eine passende gewählt. Mit E-Mail-Adresse trägt der Knopf „E-Mail“ den
+    Empfänger gleich ein, mit Telefonnummer gibt es den Knopf „Anrufen“.</p>
+  <div class="reihe">
+    <button type="button" id="datei-knopf">Liste aus Datei laden</button>
+    <input id="datei" type="file" accept=".txt,.csv,text/plain,text/csv" hidden>
+  </div>
 
   <details>
     <summary>Text der Nachricht ändern</summary>
@@ -116,6 +125,17 @@ li.erledigt { border-color: var(--done); opacity: 0.7; }
     <textarea id="vorlage" spellcheck="true"></textarea>
     <div class="reihe"><button type="button" id="vorlage-neu">Text zurücksetzen</button></div>
   </details>
+
+  <div class="zwei">
+    <div>
+      <label for="schritt">Nachricht</label>
+      <select id="schritt">
+        <option value="erste">Erste Nachricht</option>
+        <option value="erinnerung">Erinnerung (nur Firmen mit Haken „verschickt“)</option>
+      </select>
+    </div>
+    <label class="haken"><input id="offen" type="checkbox"> Erledigte ausblenden</label>
+  </div>
 
   <div class="reihe">
     <button type="button" class="haupt" id="erzeugen">Vorschau-Links erzeugen</button>
@@ -138,6 +158,7 @@ li.erledigt { border-color: var(--done); opacity: 0.7; }
   };
   // Without a colour in the list, one of these is taken: always the same one for the same company.
   var FALLBACK = ['#7a1422', '#0f3d2e', '#14274f', '#0d5560'];
+  // Two messages in two forms of address: the first one, and the reminder for those who got it.
   var TEMPLATES = {
     sie: '{anrede},\n\nder Weihnachtsgruß von {firma} ist schon fertig. Bitte nicht schütteln:\n{link}\n\n'
       + 'So könnten Ihre Kunden dieses Jahr Post von Ihnen bekommen: mit Ihrem Logo, Ihrem Team als Schneemännern '
@@ -149,22 +170,41 @@ li.erledigt { border-color: var(--done); opacity: 0.7; }
       + 'und eurem Text. Läuft im Browser auf dem Handy, ohne App.\n\n'
       + 'Ihr zahlt erst, wenn euch euer fertiger Gruß gefällt. Bestellschluss für dieses Jahr ist der 18. Dezember.\n\n'
       + 'Wenn er dir gefällt, schreib mir einfach kurz.\n\nViele Grüße\n{absender}\n{signatur}',
+    'sie-erinnerung': '{anrede},\n\nkurz nachgefragt: Haben Sie den Weihnachtsgruß von {firma} schon ausgepackt?\n{link}\n\n'
+      + 'Bestellschluss für dieses Jahr ist der 18. Dezember. Sie zahlen erst, wenn Ihnen Ihr fertiger Gruß gefällt.\n\n'
+      + 'Falls es für dieses Jahr nicht passt, genügt ein kurzes Nein. Dann melde ich mich nicht noch einmal.\n\n'
+      + 'Viele Grüße\n{absender}\n{signatur}',
+    'du-erinnerung': '{anrede},\n\nkurz nachgefragt: Hast du den Weihnachtsgruß von {firma} schon ausgepackt?\n{link}\n\n'
+      + 'Bestellschluss für dieses Jahr ist der 18. Dezember. Ihr zahlt erst, wenn euch euer fertiger Gruß gefällt.\n\n'
+      + 'Falls es für dieses Jahr nicht passt, sag kurz Bescheid. Dann frage ich nicht noch einmal nach.\n\n'
+      + 'Viele Grüße\n{absender}\n{signatur}',
   };
-  var SUBJECT = 'Der Weihnachtsgruß von {firma} ist fertig (bitte nicht schütteln)';
+  var SUBJECTS = {
+    erste: 'Der Weihnachtsgruß von {firma} ist fertig (bitte nicht schütteln)',
+    erinnerung: 'Noch bis 18. Dezember: der Weihnachtsgruß von {firma}',
+  };
   var el = function (id) { return document.getElementById(id); };
-  var saved = { absender: '', signatur: '', anrede: 'sie', liste: '', vorlagen: {}, erledigt: {} };
+  // erledigt: when the first message went out, erinnert: when the reminder did. Each per company and recipient.
+  var saved = { absender: '', signatur: '', anrede: 'sie', liste: '', vorlagen: {}, erledigt: {}, erinnert: {}, offen: false };
   try { Object.assign(saved, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (error) { /* storage is optional */ }
   var keep = function () { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (error) { /* optional */ } };
   var rows = [];
+  var reminding = function () { return el('schritt').value === 'erinnerung'; };
+  var templateKey = function () { return el('anrede').value + (reminding() ? '-erinnerung' : ''); };
 
+  var plainWord = function (text) {
+    return text.trim().toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+  };
+  var looksLikeColour = function (text) {
+    return /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(text.trim()) || Boolean(COLOURS[plainWord(text)]);
+  };
   function colourOf(text, company) {
     var value = text.trim().toLowerCase();
     var hex = /^#?([0-9a-f]{6})$/.exec(value);
     if (hex) return '#' + hex[1];
     var short = /^#?([0-9a-f])([0-9a-f])([0-9a-f])$/.exec(value);
     if (short) return '#' + short[1] + short[1] + short[2] + short[2] + short[3] + short[3];
-    var word = value.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
-    if (COLOURS[word]) return COLOURS[word];
+    if (COLOURS[plainWord(text)]) return COLOURS[plainWord(text)];
     var sum = 0;
     for (var i = 0; i < company.length; i++) sum += company.charCodeAt(i);
     return FALLBACK[sum % FALLBACK.length];
@@ -197,19 +237,30 @@ li.erledigt { border-color: var(--done); opacity: 0.7; }
     var base = new URL('../', location.href);
     rows = [];
     el('liste').value.split(/\r?\n/).forEach(function (line) {
-      var parts = line.split(/[;\t|]/).map(function (part) { return part.trim(); });
+      // A list saved from a spreadsheet may put its fields in quotes.
+      var parts = line.split(/[;\t|]/).map(function (part) { return part.trim().replace(/^"(.*)"$/, '$1').trim(); });
       var company = (parts[0] || '').replace(/[<>{}[\]\\/|^`"=?#]/g, '').slice(0, 40);
-      if (!company) return;
+      // The heading of a table is not a company.
+      if (!company || /^firma$/i.test(company)) return;
       // The second field is the colour only if it looks like one: "Firma; Empfänger" works as well.
-      var second = parts[1] || '';
-      var looksLikeColour = /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(second) || Boolean(COLOURS[second.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')]);
-      var recipient = (looksLikeColour || !second ? parts[2] || '' : second).slice(0, 40);
-      var colour = colourOf(looksLikeColour ? second : '', company);
+      var coloured = looksLikeColour(parts[1] || '');
+      var colour = colourOf(coloured ? parts[1] : '', company);
+      // What follows is told apart by its look, so a missing field does not shift the others: an address has an "@",
+      // a phone number is digits, and the first field that is neither is the recipient.
+      var recipient = '';
+      var email = '';
+      var phone = '';
+      parts.slice(coloured ? 2 : 1).forEach(function (part) {
+        if (!part) return;
+        if (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(part)) { if (!email) email = part; return; }
+        if (/^\+?[\d\s()/.-]{6,}$/.test(part)) { if (!phone) phone = part; return; }
+        if (!recipient) recipient = part.slice(0, 40);
+      });
       var link = new URL(base);
       link.searchParams.set('marke', company);
       link.searchParams.set('farbe', colour.slice(1));
       var address = link.href + (recipient ? '#' + nameInLink(recipient) : '');
-      rows.push({ company: company, recipient: recipient, colour: colour, link: address });
+      rows.push({ company: company, recipient: recipient, colour: colour, link: address, email: email, phone: phone, key: company + '|' + recipient });
     });
   }
 
@@ -240,14 +291,28 @@ li.erledigt { border-color: var(--done); opacity: 0.7; }
     return button;
   }
 
-  function linkTo(label, href) {
+  // A link that looks like a button. Pages open in a new tab; a call or a mail belongs to another program.
+  function linkTo(label, href, newTab) {
     var anchor = document.createElement('a');
     anchor.className = 'knopf';
     anchor.textContent = label;
     anchor.href = href;
-    anchor.target = '_blank';
-    anchor.rel = 'noopener';
+    if (newTab) {
+      anchor.target = '_blank';
+      anchor.rel = 'noopener';
+    }
     return anchor;
+  }
+
+  // The day a tick was set. Ticks from before the day was kept are simply "set".
+  function dayOf(mark) {
+    return mark > 1 ? ' am ' + new Date(mark).toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' }) : '';
+  }
+  function statusOf(row) {
+    var parts = [];
+    if (saved.erledigt[row.key]) parts.push('verschickt' + dayOf(saved.erledigt[row.key]));
+    if (saved.erinnert[row.key]) parts.push('erinnert' + dayOf(saved.erinnert[row.key]));
+    return parts.join(' · ');
   }
 
   function show() {
@@ -255,10 +320,14 @@ li.erledigt { border-color: var(--done); opacity: 0.7; }
     var list = el('ergebnis');
     list.textContent = '';
     var template = el('vorlage').value;
-    rows.forEach(function (row) {
+    var reminder = reminding();
+    var ticks = reminder ? saved.erinnert : saved.erledigt;
+    // The reminder is for those who got the first message. Whatever is ticked off can be hidden.
+    var due = rows.filter(function (row) { return !reminder || saved.erledigt[row.key]; });
+    var shown = due.filter(function (row) { return !(el('offen').checked && ticks[row.key]); });
+    shown.forEach(function (row) {
       var item = document.createElement('li');
-      var key = row.company + '|' + row.recipient;
-      item.classList.toggle('erledigt', Boolean(saved.erledigt[key]));
+      item.classList.toggle('erledigt', Boolean(ticks[row.key]));
 
       var head = document.createElement('div');
       head.className = 'kopfzeile';
@@ -271,19 +340,23 @@ li.erledigt { border-color: var(--done); opacity: 0.7; }
       company.textContent = row.company;
       var who = document.createElement('div');
       who.className = 'wer';
-      who.textContent = row.recipient ? 'für ' + row.recipient : 'ohne Namen auf dem Geschenk';
-      names.append(company, who);
+      who.textContent = (row.recipient ? 'für ' + row.recipient : 'ohne Namen auf dem Geschenk') + (row.email ? ' · ' + row.email : '');
+      var status = document.createElement('div');
+      status.className = 'stand';
+      status.textContent = statusOf(row);
+      names.append(company, who, status);
       var tick = document.createElement('label');
       tick.className = 'fertig';
       var box = document.createElement('input');
       box.type = 'checkbox';
-      box.checked = Boolean(saved.erledigt[key]);
+      box.checked = Boolean(ticks[row.key]);
       box.addEventListener('change', function () {
-        if (box.checked) saved.erledigt[key] = 1; else delete saved.erledigt[key];
+        if (box.checked) ticks[row.key] = Date.now(); else delete ticks[row.key];
         item.classList.toggle('erledigt', box.checked);
+        status.textContent = statusOf(row);
         keep();
       });
-      tick.append(box, document.createTextNode('verschickt'));
+      tick.append(box, document.createTextNode(reminder ? 'erinnert' : 'verschickt'));
       head.append(swatch, names, tick);
 
       var address = document.createElement('span');
@@ -291,33 +364,38 @@ li.erledigt { border-color: var(--done); opacity: 0.7; }
       address.textContent = row.link;
 
       var message = fill(template, row);
-      var subject = SUBJECT.replace('{firma}', row.company);
+      var subject = SUBJECTS[reminder ? 'erinnerung' : 'erste'].replace('{firma}', row.company);
+      var mail = 'mailto:' + encodeURIComponent(row.email).replace(/%40/g, '@')
+        + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
       var actions = document.createElement('div');
       actions.className = 'reihe';
+      if (row.phone) actions.append(linkTo('Anrufen', 'tel:' + row.phone.replace(/[^+\d]/g, '')));
       actions.append(
-        linkTo('Ansehen', row.link),
+        linkTo('Ansehen', row.link, true),
+        linkTo('E-Mail', mail),
+        linkTo('WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(message), true),
         action('Nachricht kopieren', function () { copy(message, 'Nachricht für ' + row.company + ' kopiert.'); }),
         action('Link kopieren', function () { copy(row.link, 'Link für ' + row.company + ' kopiert.'); }),
-        linkTo('WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(message)),
-        linkTo('E-Mail', 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message)),
       );
       item.append(head, address, actions);
       list.appendChild(item);
     });
     el('zahl').hidden = !rows.length;
-    el('zahl').textContent = rows.length === 1 ? '1 Vorschau' : rows.length + ' Vorschauen';
+    var what = reminder ? (due.length === 1 ? 'Erinnerung' : 'Erinnerungen') : (due.length === 1 ? 'Vorschau' : 'Vorschauen');
+    el('zahl').textContent = shown.length === due.length ? due.length + ' ' + what : shown.length + ' von ' + due.length + ' ' + what;
     if (!rows.length) say('Die Liste ist leer.');
+    else if (reminder && !due.length) say('Noch keine Firma hat den Haken „verschickt“.');
   }
 
   function useTemplate() {
-    var kind = el('anrede').value;
-    el('vorlage').value = saved.vorlagen[kind] || TEMPLATES[kind];
+    el('vorlage').value = saved.vorlagen[templateKey()] || TEMPLATES[templateKey()];
   }
 
   el('absender').value = saved.absender;
   el('signatur').value = saved.signatur || '';
   el('anrede').value = saved.anrede === 'du' ? 'du' : 'sie';
   el('liste').value = saved.liste;
+  el('offen').checked = Boolean(saved.offen);
   useTemplate();
   if (saved.liste.trim()) show();
 
@@ -325,16 +403,41 @@ li.erledigt { border-color: var(--done); opacity: 0.7; }
   el('signatur').addEventListener('input', function () { saved.signatur = el('signatur').value; keep(); });
   el('liste').addEventListener('input', function () { saved.liste = el('liste').value; keep(); });
   el('anrede').addEventListener('change', function () { saved.anrede = el('anrede').value; keep(); useTemplate(); if (rows.length) show(); });
-  el('vorlage').addEventListener('input', function () { saved.vorlagen[el('anrede').value] = el('vorlage').value; keep(); });
-  el('vorlage-neu').addEventListener('click', function () { delete saved.vorlagen[el('anrede').value]; keep(); useTemplate(); });
+  el('schritt').addEventListener('change', function () { useTemplate(); show(); });
+  el('offen').addEventListener('change', function () { saved.offen = el('offen').checked; keep(); show(); });
+  el('vorlage').addEventListener('input', function () { saved.vorlagen[templateKey()] = el('vorlage').value; keep(); });
+  el('vorlage-neu').addEventListener('click', function () { delete saved.vorlagen[templateKey()]; keep(); useTemplate(); });
   el('erzeugen').addEventListener('click', show);
+
+  // A list from a file: one company per line, as in the field. Ticks stay, they belong to company and recipient.
+  el('datei-knopf').addEventListener('click', function () { el('datei').click(); });
+  el('datei').addEventListener('change', function () {
+    var file = el('datei').files && el('datei').files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var text;
+      // A file saved by a spreadsheet may use the old Windows encoding: read as UTF-8, its umlauts would break.
+      try { text = new TextDecoder('utf-8', { fatal: true }).decode(reader.result); } catch (error) { text = new TextDecoder('windows-1252').decode(reader.result); }
+      el('datei').value = '';
+      if (el('liste').value.trim() && !window.confirm('Die Liste im Feld durch die Datei ersetzen? Die Haken bleiben erhalten.')) return;
+      el('liste').value = text.replace(/^﻿/, '').trim();
+      saved.liste = el('liste').value;
+      keep();
+      show();
+      say(rows.length === 1 ? '1 Firma geladen.' : rows.length + ' Firmen geladen.');
+    };
+    reader.readAsArrayBuffer(file);
+  });
+
   el('tabelle').addEventListener('click', function () {
     read();
     if (!rows.length) { say('Die Liste ist leer.'); return; }
     var template = el('vorlage').value;
     var cell = function (text) { return '"' + String(text).replace(/"/g, '""') + '"'; };
-    var table = [['Firma', 'Empfänger', 'Link', 'Nachricht'].join('\t')].concat(rows.map(function (row) {
-      return [cell(row.company), cell(row.recipient), cell(row.link), cell(fill(template, row))].join('\t');
+    var day = function (mark) { return mark > 1 ? new Date(mark).toLocaleDateString('de-DE') : mark ? 'ja' : ''; };
+    var table = [['Firma', 'Empfänger', 'E-Mail', 'Telefon', 'Link', 'Nachricht', 'Verschickt', 'Erinnert'].join('\t')].concat(rows.map(function (row) {
+      return [row.company, row.recipient, row.email, row.phone, row.link, fill(template, row), day(saved.erledigt[row.key]), day(saved.erinnert[row.key])].map(cell).join('\t');
     })).join('\n');
     copy(table, 'Tabelle kopiert: in Excel oder Google Tabellen einfügen.');
   });

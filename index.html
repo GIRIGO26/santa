@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script>if(!location.search&&!location.hash)location.replace("angebot/")</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="website">
@@ -78,7 +79,7 @@ button { cursor: pointer; }
 }
 .absender { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
 .absender span:first-child { color: var(--cream-soft); font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; }
-.logo-feld { display: grid; place-items: center; height: 60px; padding: 0 20px; border-radius: 14px; background: var(--cream); box-shadow: 0 6px 24px var(--drop); }
+.logo-feld { position: relative; display: grid; place-items: center; height: 60px; padding: 0 20px; border-radius: 14px; background: var(--cream); box-shadow: 0 6px 24px var(--drop); }
 .logo-feld img { display: block; height: 34px; width: auto; max-width: min(230px, 56vw); object-fit: contain; }
 .kopf-knoepfe {
   position: absolute;
@@ -98,9 +99,14 @@ button { cursor: pointer; }
   text-transform: uppercase;
 }
 .knopf-fein:hover { border-color: var(--hair); }
-/* A preview for a company that has not ordered yet says so, all the time. */
+/* A preview for a company that has not ordered yet says so, all the time: a tag clipped to the corner of the logo.
+   There it has room on every screen, however wide the logo is, and it is read together with the name it is about. */
 .vorschau-marke {
-  padding: 6px 12px;
+  position: absolute;
+  right: -18px;
+  bottom: -13px;
+  padding: 5px 11px;
+  white-space: nowrap;
   border-radius: 999px;
   border: 1px solid var(--gold);
   background: var(--veil);
@@ -152,6 +158,30 @@ button { cursor: pointer; }
 .rechtliches a:hover { color: var(--gold-light); }
 .einstieg-hinweis { margin: 2px 0 0; max-width: 34ch; text-align: center; font-size: 13px; line-height: 1.4; color: var(--cream-soft); text-shadow: 0 1px 8px var(--night); }
 .knopf-fein.gross { background: var(--veil); border-color: var(--hair); color: var(--gold-light); }
+/* On a computer: the code that takes this greeting to the phone, where the gift can stand on the table. It sits in
+   the lower left corner, which the wrapped gift and the result beside it both leave free. */
+.handy {
+  position: absolute;
+  z-index: 2;
+  left: 24px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min-content;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--veil);
+  border: 1px solid var(--hair-soft);
+}
+.handy canvas { display: block; border-radius: 8px; }
+.handy p { margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 1.35; color: var(--cream-soft); }
+.handy strong { color: var(--gold-light); font-weight: 500; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
+/* Beside the button of the first screen it needs this much room. Under the result it only fits where the result
+   stands beside the gift. */
+@media (max-width: 759px), (max-height: 519px) { .handy { display: none; } }
+@media (max-width: 899px) { .app[data-phase="frieden"] .handy { display: none; } }
+.app.anpassen .handy, .app.ohne-3d .handy { display: none; }
 
 .gruss {
   position: absolute;
@@ -696,10 +726,9 @@ fieldset.feld { border: 0; margin: 0; padding: 0; }
   <div class="kopf">
     <div class="absender">
       <span>Ein Gruß von</span>
-      <span class="logo-feld"><img id="kopf-logo" alt=""></span>
+      <span class="logo-feld"><img id="kopf-logo" alt=""><span class="vorschau-marke" id="vorschau-marke" hidden>Vorschau</span></span>
     </div>
     <div class="kopf-knoepfe">
-      <span class="vorschau-marke" id="vorschau-marke" hidden>Vorschau</span>
       
     </div>
   </div>
@@ -712,6 +741,10 @@ fieldset.feld { border: 0; margin: 0; padding: 0; }
     <p class="einstieg-hinweis" id="einstieg-hinweis" hidden>„Auf dem Tisch“ nutzt die Kamera: Das Geschenk steht dann mitten im Raum.</p>
     <p class="rechtliches" id="rechtliches" hidden><a target="_blank" rel="noopener">Impressum</a><a target="_blank" rel="noopener">Datenschutz</a></p>
   </div>
+  <aside class="handy" id="handy" hidden>
+    <canvas id="handy-code" width="132" height="132" role="img" aria-label="QR-Code: Dieser Gruß auf dem Handy"></canvas>
+    <p><strong>Auf dem Handy spielen</strong><span>Code scannen: Dort steht das Geschenk mit der Kamera auf Ihrem Tisch.</span></p>
+  </aside>
 
   <div class="vorstellung" id="vorstellung" hidden>
     <p class="fuer" id="vor-rolle"></p>

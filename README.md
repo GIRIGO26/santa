@@ -5,17 +5,23 @@ dann folgt eine Schneeballschlacht gegen das Team und am Ende der Gruß.
 
 Adresse: https://www.santa.leia-ai.de/
 
+Die Adresse ohne Zusatz öffnet die Angebotsseite. Jeder Link mit Firma, Namen oder Schalter öffnet den Gruß.
+
 ## Der Link
 
 | Was | Link |
 |---|---|
 | Standard-Firma, Name des Empfängers | `https://www.santa.leia-ai.de/#Anna-Becker` |
 | Andere Firma, Name des Empfängers | `https://www.santa.leia-ai.de/?beispiel#Anna-Becker` |
+| Standard-Firma, ohne Namen | `https://www.santa.leia-ai.de/?gruss` |
 
 - Hinter `?` steht der Name der Firmen-Datei, hinter `#` der Empfänger.
 - Ein Bindestrich ist ein Leerzeichen: `#Anna-Becker` wird zu „Anna Becker“.
 - Zwei Bindestriche sind ein echter Bindestrich: `#Anna--Lena-Becker` wird zu „Anna-Lena Becker“.
 - Ohne Namen bleibt der Gruß allgemein.
+- Das Wort `gruss` ist kein Name für eine Firmen-Datei: Es steht für den Gruß ohne Firma und ohne Namen.
+- Am Computer zeigt der Gruß unten links einen QR-Code „Auf dem Handy spielen“. Er führt auf denselben Gruß,
+  mit Firma und Namen.
 
 ## Verkaufen
 
@@ -24,10 +30,14 @@ Adresse: https://www.santa.leia-ai.de/
 | Vorschau mit Bestenliste und eigenem Preis | `https://www.santa.leia-ai.de/?marke=Müller+GmbH&farbe=7a1422&liste=1&preis=Ein+Abendessen+mit+dem+Chef#Thomas-Müller` |
 | Angebotsseite mit Film, Vorschau, Bestenliste, Paketen und Bestellung | `https://www.santa.leia-ai.de/angebot/` |
 | Vorschau für eine Firma, ohne Datei | `https://www.santa.leia-ai.de/?marke=Müller+GmbH&farbe=7a1422#Thomas-Müller` |
-| Viele Vorschau-Links und fertige Nachrichten aus einer Liste | `https://www.santa.leia-ai.de/akquise/` |
+| Viele Vorschau-Links, fertige Nachrichten und Erinnerungen aus einer Liste | `https://www.santa.leia-ai.de/akquise/` |
 | Linkliste für einen Kunden (Namen hinein, persönliche Links heraus, QR-Code) | `https://www.santa.leia-ai.de/links/?beispiel` |
 
-- Eine Vorschau trägt oben rechts dauerhaft das Wort „Vorschau“ und zeigt statt eines Logos einen Schriftzug.
+- Eine Vorschau trägt an der Ecke des Logos dauerhaft das Wort „Vorschau“ und zeigt statt eines Logos einen
+  Schriftzug mit dem Anfangsbuchstaben der Firma.
+- Die Liste im Akquise-Werkzeug: eine Zeile pro Firma, `Firma; Farbe; Empfänger; E-Mail; Telefon` (nur die
+  Firma muss dastehen). Sie bleibt im Browser. Fremde Firmen erst anrufen: Werbung per E-Mail ist nur erlaubt,
+  wenn der Empfänger vorher zugestimmt hat.
 - Soll unter jedem Gruß ein Link zum Angebot stehen, eine Datei `angebot.json` neben `index.html` anlegen:
   `{ "seite": "https://..." }`. Eine Firma schaltet ihn mit `"werbung": false` in ihrer Datei ab.
 
