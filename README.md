@@ -3,14 +3,14 @@
 Ein Weihnachtsgruß als kleine Geschichte im Browser: Die Schachtel wirft einen Schneeball auf den Bildschirm,
 dann folgt eine Schneeballschlacht gegen das Team und am Ende der Gruß.
 
-Adresse: https://girigo26.github.io/santa/
+Adresse: https://santa.leia-ai.de/
 
 ## Der Link
 
 | Was | Link |
 |---|---|
-| Standard-Firma, Name des Empfängers | `https://girigo26.github.io/santa/#Anna-Becker` |
-| Andere Firma, Name des Empfängers | `https://girigo26.github.io/santa/?beispiel#Anna-Becker` |
+| Standard-Firma, Name des Empfängers | `https://santa.leia-ai.de/#Anna-Becker` |
+| Andere Firma, Name des Empfängers | `https://santa.leia-ai.de/?beispiel#Anna-Becker` |
 
 - Hinter `?` steht der Name der Firmen-Datei, hinter `#` der Empfänger.
 - Ein Bindestrich ist ein Leerzeichen: `#Anna-Becker` wird zu „Anna Becker“.
@@ -21,11 +21,11 @@ Adresse: https://girigo26.github.io/santa/
 
 | Was | Link |
 |---|---|
-| Vorschau mit Bestenliste und eigenem Preis | `https://girigo26.github.io/santa/?marke=Müller+GmbH&farbe=7a1422&liste=1&preis=Ein+Abendessen+mit+dem+Chef#Thomas-Müller` |
-| Angebotsseite mit Film, Vorschau, Bestenliste, Paketen und Bestellung | `https://girigo26.github.io/santa/angebot/` |
-| Vorschau für eine Firma, ohne Datei | `https://girigo26.github.io/santa/?marke=Müller+GmbH&farbe=7a1422#Thomas-Müller` |
-| Viele Vorschau-Links und fertige Nachrichten aus einer Liste | `https://girigo26.github.io/santa/akquise/` |
-| Linkliste für einen Kunden (Namen hinein, persönliche Links heraus, QR-Code) | `https://girigo26.github.io/santa/links/?beispiel` |
+| Vorschau mit Bestenliste und eigenem Preis | `https://santa.leia-ai.de/?marke=Müller+GmbH&farbe=7a1422&liste=1&preis=Ein+Abendessen+mit+dem+Chef#Thomas-Müller` |
+| Angebotsseite mit Film, Vorschau, Bestenliste, Paketen und Bestellung | `https://santa.leia-ai.de/angebot/` |
+| Vorschau für eine Firma, ohne Datei | `https://santa.leia-ai.de/?marke=Müller+GmbH&farbe=7a1422#Thomas-Müller` |
+| Viele Vorschau-Links und fertige Nachrichten aus einer Liste | `https://santa.leia-ai.de/akquise/` |
+| Linkliste für einen Kunden (Namen hinein, persönliche Links heraus, QR-Code) | `https://santa.leia-ai.de/links/?beispiel` |
 
 - Eine Vorschau trägt oben rechts dauerhaft das Wort „Vorschau“ und zeigt statt eines Logos einen Schriftzug.
 - Soll unter jedem Gruß ein Link zum Angebot stehen, eine Datei `angebot.json` neben `index.html` anlegen:
@@ -51,9 +51,9 @@ Zum Vorführen gibt es zwei Zusätze im Link. Sie sind zum Zeigen gedacht, nicht
 
 | Was | Link |
 |---|---|
-| Wieder bei Runde 1 beginnen, Rekord löschen | `https://girigo26.github.io/santa/?neu#Anna-Becker` |
-| Direkt in eine Runde springen | `https://girigo26.github.io/santa/?runde=4#Anna-Becker` |
-| Andere Firma, von vorn | `https://girigo26.github.io/santa/?beispiel&neu#Anna-Becker` |
+| Wieder bei Runde 1 beginnen, Rekord löschen | `https://santa.leia-ai.de/?neu#Anna-Becker` |
+| Direkt in eine Runde springen | `https://santa.leia-ai.de/?runde=4#Anna-Becker` |
+| Andere Firma, von vorn | `https://santa.leia-ai.de/?beispiel&neu#Anna-Becker` |
 
 ## Eine neue Firma anlegen
 
@@ -63,7 +63,7 @@ Dafür muss nichts neu gebaut werden. Es braucht zwei Dateien im Ordner `firmen`
    durchsichtigem Hintergrund. Dateiname klein und ohne Leerzeichen, zum Beispiel `mueller-logo.svg`.
 2. **Firmen-Datei anlegen.** `firmen/beispiel.json` öffnen, den Inhalt kopieren, im Ordner `firmen` auf
    „Add file“ und „Create new file“ klicken, als `mueller.json` speichern und anpassen.
-3. **Etwa eine Minute warten.** Dann läuft die Firma unter `https://girigo26.github.io/santa/?mueller#Anna-Becker`.
+3. **Etwa eine Minute warten.** Dann läuft die Firma unter `https://santa.leia-ai.de/?mueller#Anna-Becker`.
 
 ### Was in der Firmen-Datei steht
 
@@ -102,7 +102,7 @@ Die Firma ohne `?` im Link steht in `firmen/standard.json`. Diese Datei bearbeit
 
 ## Werkstatt
 
-Unter https://girigo26.github.io/santa/werkstatt/ lassen sich Logo, Farbe, Team und Texte ausprobieren
+Unter https://santa.leia-ai.de/werkstatt/ lassen sich Logo, Farbe, Team und Texte ausprobieren
 („Anpassen“ oben rechts). „Als Firmen-Datei zeigen“ gibt die Einstellungen als fertige Firmen-Datei aus.
 Das Logo selbst muss trotzdem in den Ordner `firmen` hochgeladen werden.
 
