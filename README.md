@@ -43,12 +43,12 @@ Die Adresse ohne Zusatz öffnet die Angebotsseite. Jeder Link mit Firma, Namen o
 - Die Liste im Akquise-Werkzeug: eine Zeile pro Firma, `Firma; Farbe; Empfänger; E-Mail; Telefon` (Firma und
   Empfänger müssen dastehen: Ohne den Namen des Empfängers gibt es keinen Link). Sie bleibt im Browser. Fremde
   Firmen erst anrufen: Werbung per E-Mail ist nur erlaubt, wenn der Empfänger vorher zugestimmt hat.
-- Die erste Nachricht überreicht die Vorschau, sagt in vier Punkten, was die Kunden erleben, erklärt den
-  Wettbewerb an Beispielen dafür, was es zu gewinnen gibt, und nennt die drei Preise, „zahlen erst, wenn er
-  gefällt“ und den Bestellschluss. Für Agenturen und Druckereien gibt es sie mit einem Absatz zum Partner-Paket.
-  Unter dem Namen des Absenders steht die Signatur.
+- Die erste Nachricht überreicht die Vorschau und bleibt kurz: vier Punkte dazu, was die Kunden erleben (der
+  vierte ist der Wettbewerb, mit Beispielen für den Gewinn), „einmalig ab 290 € netto“, „zahlen erst, wenn er
+  gefällt“, der Bestellschluss und eine Frage, auf die ein „Ja“ genügt. Preisliste und Partner-Paket stehen auf
+  der Angebotsseite. Unter dem Namen des Absenders steht die Signatur.
 - Ein Link kann Zeilen für die Liste, Absender und Signatur ins Werkzeug mitbringen:
-  `.../akquise/#anrede=sie&nachricht=partner&absender=...&signatur=...&liste=...`. Was hinter dem „#“ steht,
+  `.../akquise/#anrede=sie&absender=...&signatur=...&liste=...`. Was hinter dem „#“ steht,
   erreicht keinen Server. Das Werkzeug fragt, bevor es etwas übernimmt; was in der Liste steht, bleibt.
 - Soll unter jedem Gruß ein Link zum Angebot stehen, eine Datei `angebot.json` neben `index.html` anlegen:
   `{ "seite": "https://..." }`. Eine Firma schaltet ihn mit `"werbung": false` in ihrer Datei ab.
