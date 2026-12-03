@@ -84,6 +84,8 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
 .fertig { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--cream-soft); white-space: nowrap; }
 .fertig input { width: 20px; height: 20px; accent-color: var(--done); }
 #meldung { min-height: 1.5em; margin-top: 10px; color: var(--done); font-size: 14px; }
+.mitgebracht { margin: 18px 0 0; padding: 14px; background: var(--panel); border: 1px solid var(--gold); border-radius: 14px; }
+.mitgebracht p { margin: 0; font-size: 15px; white-space: pre-line; overflow-wrap: anywhere; }
 @media (max-width: 520px) { .zwei { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -93,6 +95,14 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
   <p class="leise">Eine Zeile pro Firma. Daraus wird für jede ein Gruß in ihrem Namen und ihrer Farbe, mit dem Namen des
     Empfängers auf dem Geschenk, und dazu die fertige Nachricht. Nichts davon verlässt diesen Browser.</p>
   <p class="leise">Fremde Firmen erst anrufen: Werbung per E-Mail ist nur erlaubt, wenn der Empfänger vorher zugestimmt hat.</p>
+
+  <section id="mitgebracht" class="mitgebracht" aria-labelledby="mitgebracht-text" hidden>
+    <p id="mitgebracht-text"></p>
+    <div class="reihe">
+      <button type="button" class="haupt" id="mitgebracht-ja">Übernehmen</button>
+      <button type="button" id="mitgebracht-nein">Verwerfen</button>
+    </div>
+  </section>
 
   <div class="zwei">
     <div>
@@ -116,7 +126,8 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
   <p class="leise">Farbe als Wert (#1f4da7) oder als Wort: rot, bordeaux, blau, nachtblau, grün, tannengrün, petrol, türkis, orange,
     gelb, lila, pink, grau, schwarz. Ohne Farbe wird eine passende gewählt. Der Name des Empfängers steht auf dem Geschenk
     und in der Anrede: Ohne ihn gibt es keinen Link. Jede Vorschau zeigt auch die Bestenliste, als Beispiel mit erfundenen
-    Namen. Mit E-Mail-Adresse trägt der Knopf „E-Mail“ den Empfänger gleich ein, mit Telefonnummer gibt es den Knopf „Anrufen“.</p>
+    Namen. Mit E-Mail-Adresse trägt der Knopf „E-Mail“ den Empfänger gleich ein, mit Telefonnummer gibt es den Knopf „Anrufen“.
+    Fehlt im E-Mail-Programm ein Teil des Textes, hilft „Nachricht kopieren“: Manche Programme kürzen lange Nachrichten aus einem Link.</p>
   <div class="reihe">
     <button type="button" id="datei-knopf">Liste aus Datei laden</button>
     <input id="datei" type="file" accept=".txt,.csv,text/plain,text/csv" hidden>
@@ -134,6 +145,7 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
       <label for="schritt">Nachricht</label>
       <select id="schritt">
         <option value="erste">Erste Nachricht</option>
+        <option value="partner">Erste Nachricht an Agenturen und Druckereien (mit Partner-Paket)</option>
         <option value="erinnerung">Erinnerung (nur Firmen mit Haken „verschickt“)</option>
       </select>
     </div>
@@ -161,40 +173,74 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
   };
   // Without a colour in the list, one of these is taken: always the same one for the same company.
   var FALLBACK = ['#7a1422', '#0f3d2e', '#14274f', '#0d5560'];
-  // What the offer page says about prices and the last day for orders. The check of this tool compares both with
-  // the offer page (build/akquise.mjs), so a message never names a price the page does not.
+  // What the offer page says about prices and the last day for orders. The check of this tool compares every sum
+  // and every promise of a message with the offer page (build/akquise.mjs), so a message never says what the page does not.
   var DEADLINE = '18. Dezember';
-  var PRICES = {
-    sie: 'Der Gruß kostet einmalig 290, 490 oder 990 € netto, je nach Umfang, egal an wie viele Kunden Sie ihn schicken.',
-    du: 'Der Gruß kostet einmalig 290, 490 oder 990 € netto, je nach Umfang, egal an wie viele Kunden ihr ihn schickt.',
+  var PRICES = { link: 290, personal: 490, contest: 990, partner: 4900 };
+  var euro = function (amount) { return amount.toLocaleString('de-DE') + ' €'; };
+  // The first message, paragraph by paragraph, in both forms of address. It hands over a gift before it explains anything:
+  // what the customers do with it stands in four points, the contest is told by what there is to win, and it ends with one question.
+  var FIRST = {
+    sie: {
+      opening: 'eine Weihnachtskarte wird weggelegt. Ein Geschenk wird ausgepackt. Deshalb habe ich Ihnen eins gebaut: '
+        + 'den Weihnachtsgruß von {firma}, als Vorschau. Bitte nicht schütteln:',
+      steps: ['So läuft es bei Ihren Kunden:', 'Ein Geschenk auf dem Handy, mit dem Namen Ihres Kunden. Ohne App.',
+        'Darin wartet Ihr Team als Schneemänner.', '40 Sekunden Schneeballschlacht gegen den Chef.', 'Danach Ihr Gruß, mit Ihrem Text und Ihrem Logo.'],
+      contest: 'Wenn Sie mögen, wird daraus ein Wettbewerb: Wer den Chef am besten trifft, gewinnt. Alle sehen, wer vorn liegt. '
+        + 'Zu gewinnen gibt es, was Sie wollen: ein Abendessen mit dem Chef, eine Kiste Wein, eine Mettwurst. '
+        + 'Oder der Sieger bestimmt, wohin Sie 500 € spenden.',
+      price: 'Der Gruß kostet einmalig ' + euro(PRICES.link) + ' netto, egal an wie viele Kunden Sie ihn schicken. '
+        + 'Mit dem Namen jedes Kunden auf dem Geschenk sind es ' + euro(PRICES.personal) + ', mit Wettbewerb ' + euro(PRICES.contest) + '.',
+      partner: 'Sie können den Gruß auch Ihren eigenen Kunden verkaufen: Zehn Grüße kosten zusammen ' + euro(PRICES.partner)
+        + ' netto, jeder mit Namen und Wettbewerb, ohne Hinweis auf uns. Was Ihre Kunden zahlen, bestimmen Sie. '
+        + 'Bei ' + euro(PRICES.contest) + ' je Gruß bleiben Ihnen ' + euro(10 * PRICES.contest - PRICES.partner) + '.',
+      promise: 'Sie zahlen erst, wenn Ihnen Ihr fertiger Gruß gefällt. Gefällt er nicht, kostet er nichts. '
+        + 'Bestellschluss ist Freitag, der ' + DEADLINE + '.',
+      ask: 'Soll ich ihn fertig bauen? Ein „Ja“ als Antwort genügt. Ich brauche dann nur noch Ihr Logo, Ihre Farbe, drei Namen und Ihren Grußtext.',
+    },
+    du: {
+      opening: 'eine Weihnachtskarte wird weggelegt. Ein Geschenk wird ausgepackt. Deshalb habe ich dir eins gebaut: '
+        + 'den Weihnachtsgruß von {firma}, als Vorschau. Bitte nicht schütteln:',
+      steps: ['So läuft es bei euren Kunden:', 'Ein Geschenk auf dem Handy, mit dem Namen eures Kunden. Ohne App.',
+        'Darin wartet euer Team als Schneemänner.', '40 Sekunden Schneeballschlacht gegen den Chef.', 'Danach euer Gruß, mit eurem Text und eurem Logo.'],
+      contest: 'Wenn ihr mögt, wird daraus ein Wettbewerb: Wer den Chef am besten trifft, gewinnt. Alle sehen, wer vorn liegt. '
+        + 'Zu gewinnen gibt es, was ihr wollt: ein Abendessen mit dem Chef, eine Kiste Wein, eine Mettwurst. '
+        + 'Oder der Sieger bestimmt, wohin ihr 500 € spendet.',
+      price: 'Der Gruß kostet einmalig ' + euro(PRICES.link) + ' netto, egal an wie viele Kunden ihr ihn schickt. '
+        + 'Mit dem Namen jedes Kunden auf dem Geschenk sind es ' + euro(PRICES.personal) + ', mit Wettbewerb ' + euro(PRICES.contest) + '.',
+      partner: 'Ihr könnt den Gruß auch euren eigenen Kunden verkaufen: Zehn Grüße kosten zusammen ' + euro(PRICES.partner)
+        + ' netto, jeder mit Namen und Wettbewerb, ohne Hinweis auf uns. Was eure Kunden zahlen, bestimmt ihr. '
+        + 'Bei ' + euro(PRICES.contest) + ' je Gruß bleiben euch ' + euro(10 * PRICES.contest - PRICES.partner) + '.',
+      promise: 'Ihr zahlt erst, wenn euch euer fertiger Gruß gefällt. Gefällt er nicht, kostet er nichts. '
+        + 'Bestellschluss ist Freitag, der ' + DEADLINE + '.',
+      ask: 'Soll ich ihn fertig bauen? Ein „Ja“ als Antwort genügt. Ich brauche dann nur noch euer Logo, eure Farbe, drei Namen und euren Grußtext.',
+    },
   };
-  // Two messages in two forms of address: the first one, and the reminder for those who got it.
+  // Under the name stands the signature, set apart by an empty line.
+  var CLOSING = 'Viele Grüße\n{absender}\n\n{signatur}';
+  // forPartners: for agencies and printers, who can also sell the greeting on. That paragraph stands between price and promise.
+  function firstMessage(form, forPartners) {
+    var words = FIRST[form];
+    return ['{anrede},', words.opening + '\n{link}', words.steps[0] + '\n• ' + words.steps.slice(1).join('\n• '), words.contest, words.price]
+      .concat(forPartners ? [words.partner] : [], [words.promise, words.ask, CLOSING]).join('\n\n');
+  }
+  // Three messages in two forms of address: the first one, the first one for agencies, and the reminder for those who got one.
   var TEMPLATES = {
-    sie: '{anrede},\n\nder Weihnachtsgruß von {firma} ist schon fertig. Bitte nicht schütteln:\n{link}\n\n'
-      + 'So könnten Ihre Kunden dieses Jahr Post von Ihnen bekommen: mit Ihrem Logo, Ihrem Team als Schneemännern, '
-      + 'Ihrem Text und, wenn Sie mögen, einer Bestenliste mit Ihrem Preis für Platz 1. Das läuft im Browser auf dem '
-      + 'Handy, ohne App.\n\n'
-      + PRICES.sie + ' Sie zahlen erst, wenn Ihnen Ihr fertiger Gruß gefällt. Bestellschluss für dieses Jahr ist der '
-      + DEADLINE + '.\n\n'
-      + 'Wenn er Ihnen gefällt, antworten Sie einfach kurz.\n\nViele Grüße\n{absender}\n{signatur}',
-    du: '{anrede},\n\nich habe den Weihnachtsgruß von {firma} schon mal gebaut. Bitte nicht schütteln:\n{link}\n\n'
-      + 'So könnten eure Kunden dieses Jahr Post von euch bekommen: mit eurem Logo, eurem Team als Schneemännern, '
-      + 'eurem Text und, wenn ihr mögt, einer Bestenliste mit eurem Preis für Platz 1. Läuft im Browser auf dem '
-      + 'Handy, ohne App.\n\n'
-      + PRICES.du + ' Ihr zahlt erst, wenn euch euer fertiger Gruß gefällt. Bestellschluss für dieses Jahr ist der '
-      + DEADLINE + '.\n\n'
-      + 'Wenn er dir gefällt, schreib mir einfach kurz.\n\nViele Grüße\n{absender}\n{signatur}',
+    sie: firstMessage('sie', false),
+    du: firstMessage('du', false),
+    'sie-partner': firstMessage('sie', true),
+    'du-partner': firstMessage('du', true),
     'sie-erinnerung': '{anrede},\n\nkurz nachgefragt: Haben Sie den Weihnachtsgruß von {firma} schon ausgepackt?\n{link}\n\n'
       + 'Bestellschluss für dieses Jahr ist der ' + DEADLINE + '. Sie zahlen erst, wenn Ihnen Ihr fertiger Gruß gefällt.\n\n'
-      + 'Falls es für dieses Jahr nicht passt, genügt ein kurzes Nein. Dann melde ich mich nicht noch einmal.\n\n'
-      + 'Viele Grüße\n{absender}\n{signatur}',
+      + 'Falls es für dieses Jahr nicht passt, genügt ein kurzes Nein. Dann melde ich mich nicht noch einmal.\n\n' + CLOSING,
     'du-erinnerung': '{anrede},\n\nkurz nachgefragt: Hast du den Weihnachtsgruß von {firma} schon ausgepackt?\n{link}\n\n'
       + 'Bestellschluss für dieses Jahr ist der ' + DEADLINE + '. Ihr zahlt erst, wenn euch euer fertiger Gruß gefällt.\n\n'
-      + 'Falls es für dieses Jahr nicht passt, sag kurz Bescheid. Dann frage ich nicht noch einmal nach.\n\n'
-      + 'Viele Grüße\n{absender}\n{signatur}',
+      + 'Falls es für dieses Jahr nicht passt, sag kurz Bescheid. Dann frage ich nicht noch einmal nach.\n\n' + CLOSING,
   };
+  // The subject of a first message is the headline of the offer page, and says honestly that a preview is waiting.
   var SUBJECTS = {
-    erste: 'Der Weihnachtsgruß von {firma} ist fertig (bitte nicht schütteln)',
+    sie: 'Ihre Kunden dürfen den Chef abwerfen (Vorschau für {firma})',
+    du: 'Eure Kunden dürfen den Chef abwerfen (Vorschau für {firma})',
     erinnerung: 'Noch bis ' + DEADLINE + ': der Weihnachtsgruß von {firma}',
   };
   var el = function (id) { return document.getElementById(id); };
@@ -204,7 +250,8 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
   var keep = function () { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (error) { /* optional */ } };
   var rows = [];
   var reminding = function () { return el('schritt').value === 'erinnerung'; };
-  var templateKey = function () { return el('anrede').value + (reminding() ? '-erinnerung' : ''); };
+  // "sie", "du", and behind a hyphen which message it is, if not the first.
+  var templateKey = function () { return el('anrede').value + (el('schritt').value === 'erste' ? '' : '-' + el('schritt').value); };
 
   var plainWord = function (text) {
     return text.trim().toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
@@ -392,7 +439,7 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
       address.textContent = row.link;
 
       var message = fill(template, row);
-      var subject = SUBJECTS[reminder ? 'erinnerung' : 'erste'].replace('{firma}', row.company);
+      var subject = SUBJECTS[reminder ? 'erinnerung' : el('anrede').value].replace('{firma}', row.company);
       var mail = 'mailto:' + encodeURIComponent(row.email).replace(/%40/g, '@')
         + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
       actions.append(
@@ -460,6 +507,53 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
     };
     reader.readAsArrayBuffer(file);
   });
+
+  // A link can bring rows for the list, the sender and the signature along, behind the "#": that part of an address never
+  // reaches a server. Nothing of it is taken over without a yes, because the signature goes out under every message.
+  // The question stands on the page, not in a dialog of the browser: browsers inside other apps swallow those.
+  (function takeOver() {
+    if (location.hash.length < 2) return;
+    var given = new URLSearchParams(location.hash.slice(1));
+    // The address is tidied first, so that a reload does not ask again and the list does not stay in the address bar.
+    history.replaceState(null, '', location.pathname + location.search);
+    var sender = (given.get('absender') || '').trim().slice(0, 60);
+    var signature = (given.get('signatur') || '').trim().slice(0, 600);
+    var offered = (given.get('liste') || '').slice(0, 20000).split(/\r?\n/).map(function (line) { return line.trim(); });
+    // Rows that are in the list already are not added a second time.
+    var missing = function () {
+      var present = el('liste').value.split(/\r?\n/).map(function (line) { return line.trim(); });
+      return offered.filter(function (line, index) { return line && present.indexOf(line) < 0 && offered.indexOf(line) === index; });
+    };
+    var count = missing().length;
+    if (!count && !sender && !signature) return;
+    var brought = [];
+    if (count) brought.push((count === 1 ? '1 Zeile' : count + ' Zeilen') + ' für die Liste');
+    if (sender) brought.push('den Absender „' + sender + '“');
+    if (signature) brought.push('diese Signatur:\n' + signature);
+    el('mitgebracht-text').textContent = ('Dieser Link bringt mit: ' + brought.join(', ') + '\n\n'
+      + (count ? 'Die Zeilen kommen oben in die Liste, was dort steht, bleibt. ' : '')
+      + (sender || signature ? 'Absender und Signatur werden ersetzt.' : '')).trim();
+    el('mitgebracht').hidden = false;
+    el('mitgebracht-nein').addEventListener('click', function () { el('mitgebracht').hidden = true; });
+    el('mitgebracht-ja').addEventListener('click', function () {
+      el('mitgebracht').hidden = true;
+      // The list may have been changed while the question stood there, so the rows are compared once more.
+      var added = missing();
+      if (added.length) el('liste').value = added.concat(el('liste').value.trim() ? [el('liste').value.trim()] : []).join('\n');
+      if (sender) el('absender').value = sender;
+      if (signature) el('signatur').value = signature;
+      if (given.get('anrede') === 'du' || given.get('anrede') === 'sie') el('anrede').value = given.get('anrede');
+      if (given.get('nachricht') === 'partner' || given.get('nachricht') === 'erste') el('schritt').value = given.get('nachricht');
+      saved.liste = el('liste').value;
+      saved.absender = el('absender').value;
+      saved.signatur = el('signatur').value;
+      saved.anrede = el('anrede').value;
+      keep();
+      useTemplate();
+      show();
+      el('zahl').scrollIntoView({ block: 'start' });
+    });
+  })();
 
   el('tabelle').addEventListener('click', function () {
     read();
