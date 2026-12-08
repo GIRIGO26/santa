@@ -50,6 +50,8 @@ Die Adresse ohne Zusatz öffnet die Angebotsseite. Jeder Link mit Firma, Namen o
 - Ein Link kann Zeilen für die Liste, Absender und Signatur ins Werkzeug mitbringen:
   `.../akquise/#anrede=sie&absender=...&signatur=...&liste=...`. Was hinter dem „#“ steht,
   erreicht keinen Server. Das Werkzeug fragt, bevor es etwas übernimmt; was in der Liste steht, bleibt.
+  Mit `&schritt=erinnerung` gelten die Firmen des Links als angeschrieben, und die Liste öffnet die Erinnerung;
+  ihr Text nennt auch den Link zur ruhigen Version (Platzhalter `{ruhig}`).
 - Eine verschickte Vorschau zählt je Firma mit, ob sie geöffnet, ausgepackt und eine Runde zu Ende gespielt
   wurde. Der Server erfährt dabei nur den Firmennamen aus dem Link und den Schritt. Nicht gezählt werden echte
   Grüße, Vorschauen von der Angebotsseite, das Gerät mit der eigenen Liste im Akquise-Werkzeug und Programme,

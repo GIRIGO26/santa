@@ -139,7 +139,7 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
 
   <details>
     <summary>Text der Nachricht ändern</summary>
-    <label for="vorlage">Platzhalter: {anrede}, {firma}, {link}, {absender}, {signatur}</label>
+    <label for="vorlage">Platzhalter: {anrede}, {firma}, {link}, {ruhig} (Link zur ruhigen Version), {absender}, {signatur}</label>
     <textarea id="vorlage" spellcheck="true"></textarea>
     <div class="reihe"><button type="button" id="vorlage-neu">Text zurücksetzen</button></div>
   </details>
@@ -222,10 +222,16 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
     sie: firstMessage('sie'),
     du: firstMessage('du'),
     'sie-erinnerung': '{anrede},\n\nkurz nachgefragt: Haben Sie den Weihnachtsgruß von {firma} schon ausgepackt?\n{link}\n\n'
-      + 'Bestellschluss für dieses Jahr ist der ' + DEADLINE + '. Sie zahlen erst, wenn Ihnen Ihr fertiger Gruß gefällt.\n\n'
+      + 'Neu: Wer es gemütlicher mag, bekommt die Schneeballschlacht jetzt auch in einer ruhigen Version, mit mehr Zeit und '
+      + 'einer kurzen Anleitung:\n{ruhig}\n\n'
+      + 'Bestellschluss für dieses Jahr ist der ' + DEADLINE + '. Sie zahlen erst, wenn Ihnen Ihr fertiger Gruß gefällt. '
+      + 'Wenn Sie mögen, telefonieren wir auch gern kurz.\n\n'
       + 'Falls es für dieses Jahr nicht passt, genügt ein kurzes Nein. Dann melde ich mich nicht noch einmal.\n\n' + CLOSING,
     'du-erinnerung': '{anrede},\n\nkurz nachgefragt: Hast du den Weihnachtsgruß von {firma} schon ausgepackt?\n{link}\n\n'
-      + 'Bestellschluss für dieses Jahr ist der ' + DEADLINE + '. Ihr zahlt erst, wenn euch euer fertiger Gruß gefällt.\n\n'
+      + 'Neu: Wer es gemütlicher mag, bekommt die Schneeballschlacht jetzt auch in einer ruhigen Version, mit mehr Zeit und '
+      + 'einer kurzen Anleitung:\n{ruhig}\n\n'
+      + 'Bestellschluss für dieses Jahr ist der ' + DEADLINE + '. Ihr zahlt erst, wenn euch euer fertiger Gruß gefällt. '
+      + 'Wenn du magst, telefonieren wir auch gern kurz.\n\n'
       + 'Falls es für dieses Jahr nicht passt, sag kurz Bescheid. Dann frage ich nicht noch einmal nach.\n\n' + CLOSING,
   };
   // The subject of a first message is the headline of the offer page, and says honestly that a preview is waiting.
@@ -281,15 +287,19 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
       .replace(/\{anrede\}/g, salutation(row.recipient))
       .replace(/\{firma\}/g, row.company)
       .replace(/\{link\}/g, row.link)
+      // The same preview at the gentle pace, for whoever finds the fight too hectic.
+      .replace(/\{ruhig\}/g, row.link.replace('#', '&tempo=ruhig#'))
       .replace(/\{absender\}/g, el('absender').value.trim())
       .replace(/\{signatur\}/g, el('signatur').value.trim())
       .trim();
   }
 
-  function read() {
+  function read() { rows = rowsOf(el('liste').value); }
+
+  function rowsOf(text) {
     var base = new URL('../', location.href);
-    rows = [];
-    el('liste').value.split(/\r?\n/).forEach(function (line) {
+    var rows = [];
+    text.split(/\r?\n/).forEach(function (line) {
       // A list saved from a spreadsheet may put its fields in quotes.
       var parts = line.split(/[;\t|]/).map(function (part) { return part.trim().replace(/^"(.*)"$/, '$1').trim(); });
       var company = (parts[0] || '').replace(/[<>{}[\]\\/|^`"=?#]/g, '').slice(0, 40);
@@ -316,6 +326,7 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
       var address = recipient ? link.href + '#' + nameInLink(recipient) : '';
       rows.push({ company: company, recipient: recipient, colour: colour, link: address, email: email, phone: phone, key: company + '|' + recipient });
     });
+    return rows;
   }
 
   function say(text) {
@@ -607,15 +618,20 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
     var count = missing().length;
     var countKey = (given.get('zaehler') || '').trim();
     if (!/^[\w-]{16,100}$/.test(countKey) || countKey === saved.zaehler) countKey = '';
-    if (!count && !sender && !signature && !countKey) return;
+    // "schritt=erinnerung": the rows of the link have had their first message, written elsewhere. They count as sent,
+    // and the list opens on the reminder.
+    var asReminder = given.get('schritt') === 'erinnerung' && rowsOf(offered.join('\n')).length > 0;
+    if (!count && !sender && !signature && !countKey && !asReminder) return;
     var brought = [];
     if (count) brought.push((count === 1 ? '1 Zeile' : count + ' Zeilen') + ' für die Liste');
+    if (asReminder) brought.push('die Erinnerung an ' + (rowsOf(offered.join('\n')).length === 1 ? '1 Firma' : rowsOf(offered.join('\n')).length + ' Firmen'));
     if (sender) brought.push('den Absender „' + sender + '“');
     if (countKey) brought.push('den Schlüssel für die Zähler');
     if (signature) brought.push('diese Signatur:\n' + signature);
     el('mitgebracht-text').textContent = ('Dieser Link bringt mit: ' + brought.join(', ') + '\n\n'
       + (count ? 'Die Zeilen kommen oben in die Liste, was dort steht, bleibt. ' : '')
       + (sender || signature ? 'Absender und Signatur werden ersetzt. ' : '')
+      + (asReminder ? 'Die Firmen des Links gelten als angeschrieben, und die Liste zeigt die Erinnerung. ' : '')
       + (countKey ? 'Mit dem Schlüssel zeigt die Liste, welche Vorschau geöffnet, ausgepackt und gespielt wurde.' : '')).trim();
     el('mitgebracht').hidden = false;
     el('mitgebracht-nein').addEventListener('click', function () { el('mitgebracht').hidden = true; });
@@ -632,6 +648,10 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
       saved.signatur = el('signatur').value;
       saved.anrede = el('anrede').value;
       if (countKey) saved.zaehler = countKey;
+      if (asReminder) {
+        rowsOf(offered.join('\n')).forEach(function (row) { if (!saved.erledigt[row.key]) saved.erledigt[row.key] = 1; });
+        el('schritt').value = 'erinnerung';
+      }
       keep();
       useTemplate();
       show();
