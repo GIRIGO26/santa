@@ -58,6 +58,8 @@ Die Adresse ohne Zusatz öffnet die Angebotsseite. Jeder Link mit Firma, Namen o
   `supabase/migrations/20261203120000_vorschau_zaehlen.sql` (im SQL Editor von Supabase einfügen und ausführen).
 - Soll unter jedem Gruß ein Link zum Angebot stehen, eine Datei `angebot.json` neben `index.html` anlegen:
   `{ "seite": "https://..." }`. Eine Firma schaltet ihn mit `"werbung": false` in ihrer Datei ab.
+- Wem die Schlacht zu hektisch ist: `&tempo=ruhig` am Link (Vorschau oder echter Gruß) oder `"tempo": "ruhig"` in der
+  Firmen-Datei. Dann läuft sie langsamer, mit mehr Hinweisen und ohne Endspurt. Ohne den Wunsch ändert sich nichts.
 
 ## Das Spiel
 
