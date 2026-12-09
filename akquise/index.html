@@ -536,6 +536,13 @@ label.haken input { flex: none; width: 20px; height: 20px; accent-color: var(--g
         action('Nachricht kopieren', function () { copy(message, 'Nachricht für ' + row.company + ' kopiert.'); }),
         action('Link kopieren', function () { copy(row.link, 'Link für ' + row.company + ' kopiert.'); }),
       );
+      // For whoever pastes into the mail program by hand: address and subject one by one, in the order they are needed.
+      if (row.email) {
+        actions.insertBefore(action('Adresse kopieren', function () { copy(row.email, 'Adresse von ' + row.company + ' kopiert.'); }),
+          actions.querySelector('button'));
+        actions.insertBefore(action('Betreff kopieren', function () { copy(subject, 'Betreff für ' + row.company + ' kopiert.'); }),
+          actions.querySelectorAll('button')[1]);
+      }
       item.append(head, address, actions);
       list.appendChild(item);
     });
