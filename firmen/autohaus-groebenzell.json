@@ -1,0 +1,36 @@
+{
+  "firma": "Autohaus Gröbenzell",
+  "logo": "autohaus-groebenzell-logo.png",
+  "farbe": "#14274f",
+  "team": [
+    {
+      "name": "Geschäftsführung",
+      "rolle": "",
+      "bart": false,
+      "sprueche": [
+        "Hupen hätte ich gehört!",
+        "Ein Treffer wie ein Kaltstart!"
+      ]
+    },
+    {
+      "name": "Verkauf",
+      "rolle": "",
+      "sprueche": [
+        "Das war jetzt keine Probefahrt!",
+        "Gut gezielt, besser als jedes Navi!"
+      ]
+    },
+    {
+      "name": "Werkstatt",
+      "rolle": "",
+      "sprueche": [
+        "Treffer! Ab auf die Hebebühne.",
+        "Zum Glück hab ich Winterreifen drauf.",
+        "Das poliere ich wieder raus!"
+      ]
+    }
+  ],
+  "titel": "Gutes neues Jahr 2027",
+  "text": "Guten Tag {name},\n\nvielen Dank für Ihr Vertrauen im Jahr 2026, ob beim Autokauf oder in unserer Meisterwerkstatt.\n\nWir wünschen Ihnen für 2027 Gesundheit, Glück und allzeit gute Fahrt. Wir freuen uns, Sie auch im neuen Jahr bei uns zu sehen.",
+  "unterschrift": "Ihr Team vom Autohaus Gröbenzell"
+}
