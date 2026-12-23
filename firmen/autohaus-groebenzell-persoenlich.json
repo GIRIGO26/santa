@@ -1,0 +1,37 @@
+{
+  "firma": "Autohaus Gröbenzell",
+  "logo": "autohaus-groebenzell-logo.png",
+  "farbe": "#14274f",
+  "anlass": "neujahr",
+  "team": [
+    {
+      "name": "Chefin",
+      "rolle": "",
+      "bart": false,
+      "sprueche": [
+        "Hupen hätte ich gehört!",
+        "Ein Treffer wie ein Kaltstart!"
+      ]
+    },
+    {
+      "name": "Vertrieb",
+      "rolle": "",
+      "sprueche": [
+        "Das war jetzt keine Probefahrt!",
+        "Gut gezielt, besser als jedes Navi!"
+      ]
+    },
+    {
+      "name": "Service",
+      "rolle": "",
+      "sprueche": [
+        "Treffer! Ab auf die Hebebühne.",
+        "Zum Glück hab ich Winterreifen drauf.",
+        "Das poliere ich wieder raus!"
+      ]
+    }
+  ],
+  "titel": "Gutes neues Jahr 2027",
+  "text": "Guten Tag {name},\n\nherzlichen Dank für Ihr Vertrauen und Ihre Treue, die Sie uns geschenkt haben. Wir sorgen auch weiterhin gerne für Ihre Mobilität und freuen uns, Sie bald wiederzusehen. Bitte beachten Sie: Wir sind ab dem 11. Januar wieder für Sie da.\n\nWir wünschen Ihnen und Ihren Lieben einen tollen Rutsch in ein hoffentlich friedliches, gesundes und glückliches 2027.\n\nSchneeballige Grüße",
+  "unterschrift": "Ihre Conny Eitzenberger-Coring mit Team"
+}

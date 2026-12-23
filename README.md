@@ -122,6 +122,13 @@ Dafür muss nichts neu gebaut werden. Es braucht zwei Dateien im Ordner `firmen`
   Ohrenschützern, der dritte der Runde mit Blecheimer. `rolle` darf leer sein.
 - Der Chef trägt einen Schnurrbart. Ohne: `{ "name": "Claudia", "rolle": "Chefin", "bart": false }`.
 - `text`: der Gruß. `{name}` steht für den Empfänger aus dem Link, `\n\n` beginnt einen neuen Absatz.
+- `empfaenger`: was auf dem Geschenk steht, wenn der Link keinen Namen trägt (ein Link für alle), zum Beispiel
+  `"unsere lieben Kunden"`. Ein Name im Link geht vor. Beginnt der Text mit einem Kleinbuchstaben, ruft der Gruß
+  niemanden beim Namen („Erwischt!“ statt „Erwischt, Max!“). `{name}` im `text` würde ihn einsetzen: Für einen Link
+  für alle den Text deshalb ohne `{name}` schreiben.
+- `anlass`: `"neujahr"` macht aus dem Weihnachtsgruß einen Neujahrsgruß. Dann heißt der Tab „Neujahrsgruß von …“,
+  und am Ende einer Runde ruft das Team „Waffenstillstand! Auf ein friedliches neues Jahr.“ Ohne den Eintrag bleibt
+  es Weihnachten.
 - Eigene Sprüche: `{ "name": "Karin", "rolle": "Chefin", "sprueche": ["Wo bleibt mein Angebot?"] }`.
 - Bestenliste mit Preis: `"bestenliste": { "preis": "Platz 1 lädt der Chef zum Essen ein.", "bis": "2027-01-06" }`.
   Solange kein Server für die Liste eingerichtet ist, oder mit `"art": "beispiel"`, zeigt sie erfundene Namen
