@@ -132,6 +132,8 @@ Dafür muss nichts neu gebaut werden. Es braucht zwei Dateien im Ordner `firmen`
 - Bestenliste mit Preis: `"bestenliste": { "preis": "Platz 1 lädt der Chef zum Essen ein.", "bis": "2027-01-06" }`.
   Solange kein Server für die Liste eingerichtet ist, oder mit `"art": "beispiel"`, zeigt sie erfundene Namen
   und ist als „Beispiel“ gekennzeichnet. `"bedingungen": "https://..."` verlinkt die Teilnahmebedingungen.
+- Zwei Fassungen, eine Liste: `"liste": "giri"` trägt eine zweite Fassung (zum Beispiel die englische) in die
+  Bestenliste der Firma `giri` ein.
   Direkt unter der Punktzahl führt eine Zeile zur Liste („Platz 2 von 12: jetzt eintragen“): Ein Tipp darauf
   bringt auf dem Handy die Liste und das Feld zum Eintragen ins Bild.
 - Was fehlt, wird aus der Standard-Firma übernommen.

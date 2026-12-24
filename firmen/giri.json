@@ -4,11 +4,24 @@
   "farbe": "#1F4DA7",
   "werbung": false,
   "team": [
-    { "name": "Chef", "rolle": "" },
-    { "name": "Vertrieb", "rolle": "" },
-    { "name": "Service", "rolle": "" }
+    {
+      "name": "Björn",
+      "rolle": "Chef"
+    },
+    {
+      "name": "Eward",
+      "rolle": "COO"
+    },
+    {
+      "name": "Joaquin",
+      "rolle": "Customer Success"
+    }
   ],
   "titel": "Frohe Weihnachten",
   "text": "Guten Tag {name},\n\nvielen Dank für die gute Zusammenarbeit im Jahr 2026.\n\nWir wünschen Ihnen und Ihrer Familie ruhige Feiertage und einen guten Start ins neue Jahr.",
-  "unterschrift": "Ihr Team von GIRI"
+  "unterschrift": "Ihr Team von GIRI",
+  "bestenliste": {
+    "preis": "Wer am 6. Januar vorne liegt, bekommt von uns Pizza fürs ganze Team.",
+    "bis": "2027-01-06"
+  }
 }
