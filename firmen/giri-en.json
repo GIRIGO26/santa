@@ -1,0 +1,14 @@
+{
+  "firma": "GIRI",
+  "logo": "giri-logo.svg",
+  "farbe": "#1F4DA7",
+  "werbung": false,
+  "team": [
+    { "name": "Boss", "rolle": "", "sprueche": ["Not the carrot!", "I swear it was like that before!", "Nice shot. Again?"] },
+    { "name": "Sales", "rolle": "", "sprueche": ["That one was not in the forecast!", "Let's put that in the CRM.", "Snow again?"] },
+    { "name": "Service", "rolle": "", "sprueche": ["Ticket opened: snow in my hat.", "We'll fix that in the next release.", "Does this suit me?"] }
+  ],
+  "titel": "Merry Christmas",
+  "text": "Hello {name},\n\nthank you for working with us in 2026.\n\nWe wish you and your family a peaceful holiday season and a great start to the new year.",
+  "unterschrift": "Your GIRI team"
+}
