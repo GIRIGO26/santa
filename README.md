@@ -28,14 +28,13 @@ Die Adresse ohne Zusatz öffnet die Angebotsseite. Jeder Link mit Firma, Namen o
 | Was | Link |
 |---|---|
 | Vorschau mit eigenem Preis für Platz 1 | `https://www.santa.leia-ai.de/?marke=Müller+GmbH&farbe=7a1422&preis=Ein+Abendessen+mit+dem+Chef#Thomas-Müller` |
-| Angebotsseite mit Film, Vorschau, Bestenliste, Paketen und Bestellung | `https://www.santa.leia-ai.de/angebot/` |
+| Seite zum Gruß mit Film, Anleitung und Kontakt (nichts mehr zu bestellen) | `https://www.santa.leia-ai.de/angebot/` |
 | Vorschau für eine Firma, ohne Datei (mit Beispiel-Bestenliste) | `https://www.santa.leia-ai.de/?marke=Müller+GmbH&farbe=7a1422#Thomas-Müller` |
 | Viele Vorschau-Links, fertige Nachrichten und Erinnerungen aus einer Liste | `https://www.santa.leia-ai.de/akquise/` |
 | Linkliste für einen Kunden (Namen hinein, persönliche Links heraus, QR-Code) | `https://www.santa.leia-ai.de/links/?beispiel` |
 
-- Die Angebotsseite nennt über der Überschrift, von wem sie ist („Ein kleines Winterprojekt von Dr. Björn
-  Schwerdtfeger“, „Made in Munich“), und zeigt unter den beiden Knöpfen das unterschriebene Versprechen: gezahlt
-  wird erst, wenn der Gruß gefällt. Die Texte kommen beim Bauen aus den Angaben des Anbieters (`macher`).
+- Die Seite unter `angebot/` verkauft nichts mehr. Sie zeigt, wie der Gruß funktioniert, öffnet als Beispiel den
+  Gruß von GIRI (`?giri`) und nennt eine Kontaktadresse. Das Impressum verweist auf GIRI.
 - Eine Vorschau trägt an der Ecke des Logos dauerhaft das Wort „Vorschau“ und zeigt statt eines Logos einen
   Schriftzug mit dem Anfangsbuchstaben der Firma.
 - Jede Vorschau zeigt die Bestenliste, als Beispiel mit erfundenen Namen. `&preis=Text` nennt, was Platz 1

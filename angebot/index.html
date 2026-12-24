@@ -7,7 +7,7 @@
 <meta name="description" content="Ihre Kunden bekommen ein Geschenk mit ihrem Namen. Darin wartet Ihr Team als Schneemänner auf eine Schneeballschlacht, und am Ende steht Ihr Weihnachtsgruß.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dieses Jahr dürfen Ihre Kunden den Chef abwerfen.">
-<meta property="og:description" content="Der Weihnachtsgruß für Firmen, der zurückwirft. Sehen Sie Ihren Gruß, bevor Sie bestellen.">
+<meta property="og:description" content="Der Weihnachtsgruß für Firmen, der zurückwirft.">
 <meta property="og:image" content="https://www.santa.leia-ai.de/bilder/geschenk.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -321,21 +321,19 @@ button, input, textarea, select { font: inherit; color: inherit; }
   <div class="absender">
     <span class="name">Schneeball-Gruß</span>
     <em>Made in Munich</em>
-    <p>Ein kleines Winterprojekt von <strong>Dr. Björn Schwerdtfeger</strong></p>
+    <p>Den Gruß gibt es nicht mehr zu kaufen. Diese Seite zeigt nur noch, wie er funktioniert.</p>
   </div>
   <div class="innen">
     <div class="these">
       <p class="klein">Der Weihnachtsgruß für Firmen, der zurückwirft</p>
       <h1>Dieses Jahr dürfen Ihre Kunden den Chef abwerfen.</h1>
-      <p class="gross">Ihre Kunden bekommen ein Geschenk mit ihrem Namen. Darin wartet Ihr Team als Schneemänner auf eine Schneeballschlacht, und am Ende steht Ihr Weihnachtsgruß. Im Browser auf dem Handy, ohne App. Wer mag, stellt das Geschenk mit der Kamera auf den eigenen Schreibtisch.</p>
+      <p class="gross">Ihre Kunden bekommen ein Geschenk mit ihrem Namen. Darin wartet Ihr Team als Schneemänner auf eine
+        Schneeballschlacht, und am Ende steht Ihr Weihnachtsgruß. Im Browser auf dem Handy, ohne App. Wer mag, stellt das
+        Geschenk mit der Kamera auf den eigenen Schreibtisch.</p>
       <div class="knoepfe">
-        <a class="knopf" href="#vorschau-bauen">Meinen Gruß ansehen</a>
-        <a class="knopf fein" href="#preise">Pakete und Preise</a>
+        <a class="knopf" href="../?giri" target="_blank" rel="noopener">Gruß ausprobieren</a>
+        <a class="knopf fein" href="#kontakt">Kontakt</a>
       </div>
-      <figure class="zusage">
-        <blockquote>„Der Schnee ist künstlich. Mein Versprechen ist echt: Sie zahlen erst, wenn Ihnen Ihr Gruß gefällt.“</blockquote>
-        <figcaption><span class="signatur">Björn Schwerdtfeger</span><span class="ort">München, im Advent 2026</span></figcaption>
-      </figure>
     </div>
     <div class="schau">
       <div class="raum">
@@ -353,58 +351,6 @@ button, input, textarea, select { font: inherit; color: inherit; }
   </div>
 </header>
 
-<section class="abschnitt band" id="vorschau-bauen">
-  <div class="innen bauen">
-    <div class="kopf">
-      <p class="klein">Ihre Vorschau</p>
-      <h2>Sehen Sie Ihren Gruß, bevor Sie irgendetwas bestellen.</h2>
-      <p class="leise">Füllen Sie den Anhänger aus. Die Vorschau zeigt Ihren Namen auf dem Geschenk, Ihre Farbe auf Schachtel und Schals und, wenn Sie mögen, Ihr Logo auf der Christbaumkugel.</p>
-      <ul>
-        <li>Sie dauert zwei Minuten und kostet nichts.</li>
-        <li>Sie zeigt auch die Bestenliste aus dem Chef-Paket, mit erfundenen Namen.</li>
-        <li>Ihr Logo bleibt auf Ihrem Gerät.</li>
-      </ul>
-    </div>
-
-    <form class="anhaenger" id="anhaenger" novalidate>
-      <h3>Ihre Vorschau</h3>
-      <div class="feld">
-        <label for="firma">Von: Ihre Firma</label>
-        <input id="firma" type="text" maxlength="40" autocomplete="organization" value="Musterfirma GmbH">
-      </div>
-      <div class="feld">
-        <label for="name">Für: ein Name, zum Beispiel Ihrer</label>
-        <input id="name" type="text" maxlength="40" autocomplete="name" value="Anna Becker">
-      </div>
-      <fieldset class="farbwahl">
-        <legend>Ihre Farbe</legend>
-        <div class="farben" id="farben"></div>
-        <div class="eigene">
-          <input id="farbrad" type="color" value="#7a1422" aria-label="Eigene Farbe wählen">
-          <input id="farbwert" type="text" maxlength="7" spellcheck="false" autocomplete="off" value="#7a1422" aria-label="Farbwert, zum Beispiel #1f4da7">
-          <span>Ihr Farbwert</span>
-        </div>
-      </fieldset>
-      <div class="logo">
-        <span class="beschriftung">Ihr Logo (wenn Sie mögen)</span>
-        <div class="logo-reihe">
-          <input id="logodatei" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
-          <label class="waehlen" for="logodatei">Logo auswählen</label>
-          <img id="logobild" alt="Ihr Logo" hidden>
-          <button type="button" id="logoweg" hidden>Entfernen</button>
-        </div>
-        <small id="logohinweis">Es bleibt auf Ihrem Gerät und wird nirgends hochgeladen.</small>
-      </div>
-      <div class="feld">
-        <label for="preis">Was Platz 1 gewinnt (wenn Sie mögen)</label>
-        <input id="preis" type="text" maxlength="110" autocomplete="off" placeholder="Ein Abendessen mit dem Chef">
-      </div>
-      <a class="knopf" id="vorschau" href="../?marke=Musterfirma+GmbH&amp;farbe=7a1422&amp;liste=1#Anna-Becker" target="_blank" rel="noopener">Vorschau ansehen</a>
-      <small>Die Vorschau öffnet sich in einem neuen Fenster. Ohne Logo zeigt sie Ihren Firmennamen als Schriftzug.</small>
-    </form>
-  </div>
-</section>
-
 <section class="abschnitt band">
   <div class="innen">
     <div class="kopf">
@@ -413,11 +359,16 @@ button, input, textarea, select { font: inherit; color: inherit; }
     </div>
     <div class="streifen">
       <ol>
-        <li><img src="bilder/1-geschenk.jpg" alt="Ein rotes Geschenk mit Goldschleife, auf dem Anhänger steht Anna Becker" loading="lazy"><strong>Ein Geschenk mit ihrem Namen</strong><span>Kein Anhang, kein PDF. Ein Link, und da steht ein Paket.</span></li>
-        <li><img src="bilder/2-vorstellung.jpg" alt="Ein Schneemann mit Zylinder steht in der offenen Schachtel und sagt: Hier bestimme ich!" loading="lazy"><strong>Ihr Team stellt sich vor</strong><span>Der Chef lüftet den Zylinder. Der Vertrieb wirft ihn schief.</span></li>
-        <li><img src="bilder/3-schlacht.jpg" alt="Schneeballschlacht mit drei Schneemännern, ein goldener Schneeball fliegt" loading="lazy"><strong>40 Sekunden Schneeballschlacht</strong><span>Treffer in Folge, lange Nasen, goldene Schneebälle.</span></li>
-        <li><img src="bilder/4-firmenfarbe.jpg" alt="Alle drei Schneemänner sind in der Firmenfarbe eingefärbt" loading="lazy"><strong>Ihre Farbe im Spiel</strong><span>Mit dem Farbeimer steht das ganze Team in Ihrer Firmenfarbe da.</span></li>
-        <li><img src="bilder/5-gruss.jpg" alt="Der Weihnachtsgruß mit Sternen, Punkten und dem Text Frohe Weihnachten" loading="lazy"><strong>Waffenstillstand, dann Ihr Gruß</strong><span>Ihr Text, Ihre Unterschrift, Ihr Logo auf der Christbaumkugel.</span></li>
+        <li><img src="bilder/1-geschenk.jpg" alt="Ein rotes Geschenk mit Goldschleife, auf dem Anhänger steht Anna Becker" loading="lazy">
+          <strong>Ein Geschenk mit ihrem Namen</strong><span>Kein Anhang, kein PDF. Ein Link, und da steht ein Paket.</span></li>
+        <li><img src="bilder/2-vorstellung.jpg" alt="Ein Schneemann mit Zylinder steht in der offenen Schachtel und sagt: Hier bestimme ich!"
+          loading="lazy"><strong>Ihr Team stellt sich vor</strong><span>Der Chef lüftet den Zylinder. Der Vertrieb wirft ihn schief.</span></li>
+        <li><img src="bilder/3-schlacht.jpg" alt="Schneeballschlacht mit drei Schneemännern, ein goldener Schneeball fliegt" loading="lazy">
+          <strong>40 Sekunden Schneeballschlacht</strong><span>Treffer in Folge, lange Nasen, goldene Schneebälle.</span></li>
+        <li><img src="bilder/4-firmenfarbe.jpg" alt="Alle drei Schneemänner sind in der Firmenfarbe eingefärbt" loading="lazy">
+          <strong>Ihre Farbe im Spiel</strong><span>Mit dem Farbeimer steht das ganze Team in Ihrer Firmenfarbe da.</span></li>
+        <li><img src="bilder/5-gruss.jpg" alt="Der Weihnachtsgruß mit Sternen, Punkten und dem Text Frohe Weihnachten" loading="lazy">
+          <strong>Waffenstillstand, dann Ihr Gruß</strong><span>Ihr Text, Ihre Unterschrift, Ihr Logo auf der Christbaumkugel.</span></li>
       </ol>
     </div>
   </div>
@@ -428,231 +379,51 @@ button, input, textarea, select { font: inherit; color: inherit; }
     <div class="kopf">
       <p class="klein">Augmented Reality, ohne App</p>
       <h2>Und plötzlich steht das Paket auf dem eigenen Schreibtisch.</h2>
-      <p class="leise">Auf dem Handy nutzt der Gruß die Kamera, so wie im Film ganz oben. Ihr Geschenk steht dann mitten im Raum Ihres Kunden, und die Schneeballschlacht läuft zwischen Kaffeetasse und Laptop.</p>
+      <p class="leise">Auf dem Handy nutzt der Gruß die Kamera, so wie im Film ganz oben. Ihr Geschenk steht dann mitten im Raum
+        Ihres Kunden, und die Schneeballschlacht läuft zwischen Kaffeetasse und Laptop.</p>
     </div>
     <div class="gruende">
-      <div><h3>Ein Tipp genügt.</h3><p class="leise">Auf dem Handy heißt der erste Knopf „Jetzt auf dem Tisch auspacken“. Es gibt keine App, keine Brille und nichts zu installieren.</p></div>
-      <div><h3>Das Geschenk steht fest im Raum.</h3><p class="leise">Schwenkt Ihr Kunde das Handy, bleibt es stehen wie ein echtes Paket. Erst wer sich ganz wegdreht, zieht es mit. Niemand muss es suchen.</p></div>
-      <div><h3>Das Kamerabild bleibt auf dem Handy.</h3><p class="leise">Es wird nur angezeigt, nicht aufgenommen und nicht übertragen. Wer die Kamera nicht freigibt, spielt ohne sie.</p></div>
+      <div><h3>Ein Tipp genügt.</h3><p class="leise">Auf dem Handy heißt der erste Knopf „Jetzt auf dem Tisch auspacken“. Es gibt
+        keine App, keine Brille und nichts zu installieren.</p></div>
+      <div><h3>Das Geschenk steht fest im Raum.</h3><p class="leise">Schwenkt Ihr Kunde das Handy, bleibt es stehen wie ein echtes
+        Paket. Erst wer sich ganz wegdreht, zieht es mit. Niemand muss es suchen.</p></div>
+      <div><h3>Das Kamerabild bleibt auf dem Handy.</h3><p class="leise">Es wird nur angezeigt, nicht aufgenommen und nicht
+        übertragen. Wer die Kamera nicht freigibt, spielt ohne sie.</p></div>
     </div>
     <div class="probieren">
-      <canvas id="tischcode" width="444" height="444" role="img" aria-label="QR-Code zu Ihrer Vorschau"></canvas>
+      <canvas id="tischcode" width="444" height="444" role="img" aria-label="QR-Code zum Beispielgruß"></canvas>
       <div class="mit-maus">
         <h3>Probieren Sie es auf Ihrem Tisch.</h3>
-        <p class="leise">Scannen Sie den Code mit dem Handy. Er führt zu der Vorschau, die Sie oben eingestellt haben: mit Ihrem Firmennamen und Ihrer Farbe.</p>
-        <p class="leise" id="tischlogo" hidden>Ihr Logo bleibt auf diesem Gerät. Auf dem Handy steht dort Ihr Firmenname als Schriftzug.</p>
+        <p class="leise">Scannen Sie den Code mit dem Handy. Er öffnet einen Beispielgruß. Tippen Sie dort auf
+          „Jetzt auf dem Tisch auspacken“.</p>
       </div>
       <div class="mit-finger">
         <h3>Probieren Sie es auf Ihrem Tisch.</h3>
-        <p class="leise">Öffnen Sie Ihre Vorschau und tippen Sie auf „Jetzt auf dem Tisch auspacken“.</p>
-        <a class="knopf" id="tischvorschau" href="../?marke=Musterfirma+GmbH&amp;farbe=7a1422&amp;liste=1#Anna-Becker" target="_blank" rel="noopener">Vorschau auf meinem Tisch</a>
+        <p class="leise">Öffnen Sie den Beispielgruß und tippen Sie auf „Jetzt auf dem Tisch auspacken“.</p>
+        <a class="knopf" href="../?giri" target="_blank" rel="noopener">Beispielgruß öffnen</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="abschnitt band">
+<section class="abschnitt band" id="kontakt">
   <div class="innen">
     <div class="kopf">
-      <p class="klein">Warum es hängen bleibt</p>
-      <h2>Ihre Kunden spielen gegen Sie. Und kommen wieder.</h2>
+      <p class="klein">Kontakt</p>
+      <h2>Sie möchten auch so einen Gruß verschicken?</h2>
+      <p class="leise">Melden Sie sich einfach per E-Mail an <a href="mailto:contact@ar-giri.com">contact@ar-giri.com</a>.</p>
     </div>
-    <div class="gruende">
-      <div><h3>Es trägt den Namen des Empfängers.</h3><p class="leise">Auf dem Anhänger, beim ersten Schneeball und in der Anrede. Was den eigenen Namen trägt, macht man auf.</p></div>
-      <div><h3>Man lacht über den Chef.</h3><p class="leise">Wer sich von seinen Kunden abwerfen lässt, zeigt Humor. Darüber wird im Büro gesprochen.</p></div>
-      <div><h3>Jede Runde schaltet etwas frei.</h3><p class="leise">Schneeschaufel, Farbeimer, Zimtstern, Rekord. Ihr Logo ist bei jeder Runde dabei.</p></div>
+    <div class="knoepfe">
+      <a class="knopf" href="mailto:contact@ar-giri.com?subject=Schneeball-Gru%C3%9F">E-Mail schreiben</a>
     </div>
-  </div>
-</section>
-
-<section class="abschnitt band" id="bestenliste">
-  <div class="innen">
-    <div class="kopf">
-      <p class="klein">Im Chef-Paket: Bestenliste und Preis</p>
-      <h2>Wer den Chef am besten trifft, gewinnt.</h2>
-      <p class="leise">Mit der Bestenliste wird aus Ihrem Gruß ein Wettbewerb unter Ihren Kunden. Jeder sieht, wer vorn liegt und was es zu gewinnen gibt. Den Preis bestimmen Sie.</p>
-    </div>
-    <div class="wettkampf">
-      <div class="tafelbild" role="img" aria-label="Beispiel einer Bestenliste: fünf Namen mit Punkten, darüber der Preis">
-        <p class="klein">Bestenliste</p>
-        <p class="preiszeile"><span>Der Preis</span><em id="preisbild">Wer am 6. Januar oben steht, bestimmt, wohin wir 500 € spenden.</em></p>
-        <ol>
-          <li><b>1</b><span>Sabine K.</span><i>2.415</i></li>
-          <li><b>2</b><span>Thomas M.</span><i>2.180</i></li>
-          <li class="ich"><b>3</b><span>Anna B.</span><i>2.020</i></li>
-          <li><b>4</b><span>Emre Y.</span><i>1.975</i></li>
-          <li><b>5</b><span>Der Einkauf</span><i>1.620</i></li>
-        </ol>
-        <p class="leise">Sie stehen mit 2.020 Punkten auf Platz 3 von 43.</p>
-      </div>
-      <div class="gruende">
-        <div><h3>Ein Grund, wiederzukommen.</h3><p class="leise">Wer auf Platz 4 steht, will auf Platz 3. Jede weitere Runde ist eine weitere Minute mit Ihrem Logo, und im Büro wird darüber gesprochen, wer vorn liegt.</p></div>
-        <div><h3>Ihr Preis, Ihr Stil.</h3><p class="leise">Ein Abendessen mit dem Chef, eine Kiste Wein oder eine Spende, deren Ziel der Sieger bestimmt. Eine Spende geht auch dort, wo Geschenke an Geschäftspartner heikel sind.</p></div>
-        <div><h3>Sparsam mit Daten.</h3><p class="leise">Gespeichert werden nur ein selbst gewählter Name und die Punktzahl, auf einem Server in Frankfurt. Jeder kann seinen Eintrag selbst löschen, und 30 Tage nach der Aktion ist alles gelöscht.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="abschnitt band">
-  <div class="innen">
-    <div class="kopf">
-      <p class="klein">So läuft es</p>
-      <h2>Drei Schritte bis zum Versand.</h2>
-    </div>
-    <ol class="schritte">
-      <li><h3>Sie schicken uns vier Dinge.</h3><p class="leise">Ihr Logo, Ihre Farbe, drei Namen für die Schneemänner und Ihren Grußtext.</p></li>
-      <li><h3>Sie sehen Ihren fertigen Gruß.</h3><p class="leise">Mit allem, was dazugehört. Sie geben ihn frei, und erst dann bekommen Sie die Rechnung.</p></li>
-      <li><h3>Sie verschicken ihn.</h3><p class="leise">Als einen Link für alle oder als persönliche Links mit dem Namen jedes Empfängers.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="abschnitt band" id="preise">
-  <div class="innen">
-    <div class="kopf">
-      <p class="klein">Pakete</p>
-      <h2>Einmal zahlen, an alle verschicken.</h2>
-      <p class="leise">Alle Preise netto, einmalig, für die ganze Saison. Es gibt kein Abo und keine Kosten pro Empfänger.</p>
-    </div>
-    <div class="preise">
-      <div class="preis">
-        <h3>Ein Link für alle</h3>
-        <p class="summe">290 €<small>netto, einmalig</small></p>
-        <ul>
-          <li>Ihr Logo, Ihre Farbe, Ihr Team mit Namen, Ihr Grußtext</li>
-          <li>Ein Link für beliebig viele Empfänger</li>
-          <li>QR-Code für gedruckte Karten und Päckchen</li>
-          <li>Online bis 31. Januar 2027</li>
-        </ul>
-        <a class="knopf fein" href="#bestellen" data-paket="Ein Link für alle (290 € netto)">Auswählen</a>
-      </div>
-      <div class="preis empfohlen">
-        <span class="marke">Unsere Empfehlung</span>
-        <h3>Persönlich</h3>
-        <p class="summe">490 €<small>netto, einmalig</small></p>
-        <ul>
-          <li>Alles aus „Ein Link für alle“</li>
-          <li>Der Name jedes Empfängers auf dem Geschenk und in der Anrede</li>
-          <li>Persönliche Links für beliebig viele Namen. Sie erzeugen die Liste in Ihrem Browser: Die Namen Ihrer Kunden bleiben bei Ihnen</li>
-          <li>Versandtexte für E-Mail und WhatsApp</li>
-        </ul>
-        <a class="knopf" href="#bestellen" data-paket="Persönlich (490 € netto)">Auswählen</a>
-      </div>
-      <div class="preis">
-        <span class="marke fein">Mit Bestenliste und Preis</span>
-        <h3>Chef-Paket</h3>
-        <p class="summe">990 €<small>netto, einmalig</small></p>
-        <ul>
-          <li>Alles aus „Persönlich“</li>
-          <li>Bestenliste unter Ihren Kunden, mit Ihrem Preis für Platz 1</li>
-          <li>Auswertung nach der Aktion: wie viele gespielt haben und wer gewonnen hat</li>
-          <li>Eigene Sprüche für Ihre drei Schneemänner</li>
-          <li>Eine zweite Fassung, zum Beispiel für Ihre Mitarbeiter</li>
-          <li>Fertig am nächsten Werktag, Abstimmung am Telefon</li>
-        </ul>
-        <a class="knopf fein" href="#bestellen" data-paket="Chef-Paket mit Bestenliste (990 € netto)">Auswählen</a>
-      </div>
-      <div class="preis">
-        <h3>Partner-Paket</h3>
-        <p class="summe">4.900 €<small>netto, für zehn Grüße</small></p>
-        <ul>
-          <li>Für Agenturen, Druckereien und Berater</li>
-          <li>Zehn Grüße für zehn Ihrer Kunden, jeder im Umfang „Persönlich“</li>
-          <li>Bestenliste und Preis für jeden der zehn inklusive</li>
-          <li>Ohne Hinweis auf uns</li>
-          <li>Sie verkaufen zu Ihrem Preis</li>
-        </ul>
-        <a class="knopf fein" href="#bestellen" data-paket="Partner-Paket (4.900 € netto, zehn Grüße)">Auswählen</a>
-      </div>
-    </div>
-    <div class="zusagen">
-      <p><strong>Erst ansehen, dann zahlen.</strong> <span class="leise">Die Rechnung kommt erst, wenn Sie Ihren fertigen Gruß freigegeben haben. Gefällt er Ihnen nicht, kostet er nichts.</span></p>
-      <p><strong>Bestellschluss: Montag, 21. Dezember 2026.</strong> <span class="leise">Danach wird es vor Weihnachten nichts mehr.</span></p>
-      <p><strong>Nur für Unternehmen.</strong> <span class="leise">Das Angebot richtet sich an Firmen, Selbstständige und Vereine, nicht an Verbraucher.</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="abschnitt band" id="bestellen">
-  <div class="innen">
-    <div class="kopf">
-      <p class="klein">Bestellen</p>
-      <h2>Drei Angaben, eine E-Mail.</h2>
-      <p class="leise">Aus Ihren Angaben entsteht eine fertige E-Mail. Sie schicken sie mit Ihrem Logo im Anhang ab. Diese Seite selbst versendet und speichert nichts.</p>
-    </div>
-    <div class="bestellung">
-      <form class="formular" id="formular" novalidate>
-        <div class="feld">
-          <label for="b-paket">Paket</label>
-          <select id="b-paket">
-            <option>Ein Link für alle (290 € netto)</option>
-            <option selected>Persönlich (490 € netto)</option>
-            <option>Chef-Paket mit Bestenliste (990 € netto)</option>
-            <option>Partner-Paket (4.900 € netto, zehn Grüße)</option>
-          </select>
-        </div>
-        <div class="feld">
-          <label for="b-firma">Firma</label>
-          <input id="b-firma" type="text" maxlength="80" autocomplete="organization">
-        </div>
-        <div class="feld">
-          <label for="b-person">Ihr Name</label>
-          <input id="b-person" type="text" maxlength="80" autocomplete="name">
-        </div>
-        <div class="feld">
-          <label for="b-team">Die drei Schneemänner: Name und Rolle (gern auch später)</label>
-          <textarea id="b-team" placeholder="Thomas, Chef&#10;Sabine, Vertrieb&#10;Emre, Service"></textarea>
-        </div>
-        <div class="feld">
-          <label for="b-preis">Für die Bestenliste: was Platz 1 gewinnt und bis wann (nur Chef- und Partner-Paket)</label>
-          <input id="b-preis" type="text" maxlength="160" placeholder="Ein Abendessen mit dem Chef, bis 6. Januar">
-        </div>
-        <div class="feld">
-          <label for="b-text">Ihr Grußtext (gern auch später)</label>
-          <textarea id="b-text" placeholder="Guten Tag {name},&#10;vielen Dank für die gute Zusammenarbeit …"></textarea>
-        </div>
-      </form>
-      <div class="brief">
-        <p class="klein">Ihre E-Mail an</p>
-        <p class="adresse" id="adresse"></p>
-        <pre id="brief" aria-label="Text der Bestell-E-Mail"></pre>
-        <div class="reihe">
-          <a class="knopf" id="senden" href="#bestellen">E-Mail öffnen</a>
-          <button class="knopf fein" type="button" id="kopieren">Text kopieren</button>
-        </div>
-        <p id="meldung" role="status"></p>
-        <p class="leise">Öffnet sich kein E-Mail-Programm, kopieren Sie den Text und schicken ihn an die Adresse oben. Bitte hängen Sie Ihr Logo an, am besten als SVG oder PNG.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="abschnitt band">
-  <div class="innen">
-    <div class="kopf">
-      <p class="klein">Häufige Fragen</p>
-      <h2>Kurz geklärt.</h2>
-    </div>
-    <dl class="fragen">
-      <div><dt>Brauchen meine Kunden eine App?</dt><dd>Nein. Der Gruß ist ein Link und läuft im Browser.</dd></div>
-      <div><dt>Was wird über meine Kunden gespeichert?</dt><dd>Ihr Gruß verlangt keine Anmeldung, setzt keine Cookies und wertet nichts aus. Runde und Rekord merkt sich nur der Browser des Empfängers. Der Name im persönlichen Link steht hinter einem „#“ und wird deshalb gar nicht erst an den Server übertragen.</dd></div>
-      <div><dt>Wie zahle ich?</dt><dd>Per Rechnung und Überweisung, nachdem Sie Ihren Gruß freigegeben haben.</dd></div>
-      <div><dt>Was bedeutet „Auf dem Tisch“?</dt><dd>Auf dem Handy kann der Gruß das Kamerabild nutzen. Dann steht das Geschenk mitten im eigenen Raum. Wer das nicht möchte, spielt ohne Kamera.</dd></div>
-      <div><dt>Was speichert die Bestenliste?</dt><dd>Nur von denen, die sich eintragen: einen selbst gewählten Namen und die beste Punktzahl. Keine E-Mail-Adresse, kein Konto. Jeder löscht seinen Eintrag selbst, und 30 Tage nach der Aktion löschen wir alles. Verantwortlich für die Aktion sind Sie als Absender. Wir führen die Liste in Ihrem Auftrag und schließen dafür einen Vertrag zur Auftragsverarbeitung mit Ihnen.</dd></div>
-      <div><dt>Dürfen wir einen Preis ausloben?</dt><dd>Ja. Sie sind der Veranstalter und legen Preis, Stichtag und Teilnahmebedingungen fest. Eine Vorlage für die Bedingungen bekommen Sie von uns. Unser Rat: ein kleiner, persönlicher Preis oder eine Spende, deren Ziel der Sieger bestimmt.</dd></div>
-      <div><dt>Lässt sich die Bestenliste fälschen?</dt><dd>Das Spiel läuft im Browser. Wer es darauf anlegt, kann eine Punktzahl fälschen. Unglaubwürdige Werte nimmt die Liste nicht an, und auffällige Einträge streichen wir auf Ihren Wunsch. Für wertvolle Preise ist sie deshalb nicht gedacht.</dd></div>
-      <div><dt>Können wir die Schneemänner benennen?</dt><dd>Ja, drei Namen mit Rolle. Der Chef trägt Zylinder, auf Wunsch ohne Schnurrbart.</dd></div>
-      <div><dt>Wie lange bleibt der Gruß online?</dt><dd>Bis zum 31. Januar 2027. So kommt er auch bei allen an, die erst im neuen Jahr wieder im Büro sind.</dd></div>
-    </dl>
   </div>
 </section>
 
 <footer class="fuss band">
   <div class="innen">
     <span>Schneeball-Gruß</span>
-    <span>Ein kleines Winterprojekt von Dr. Björn Schwerdtfeger · Made in Munich</span>
-    <a id="f-impressum" href="../impressum/">Impressum</a>
+    <span>Made in Munich</span>
+    <a id="f-impressum" href="https://www.ar-giri.com/de/impressum">Impressum</a>
     <a id="f-datenschutz" href="../datenschutz/">Datenschutz</a>
   </div>
 </footer>
@@ -2959,36 +2730,9 @@ var qrcode = function() {
 </script>
 <script>
 (function () {
-  var LOGO = 'schneeball-vorschau-logo';
-  var COLOURS = [['7a1422', 'Bordeaux'], ['0f3d2e', 'Tannengrün'], ['14274f', 'Nachtblau'], ['0d5560', 'Petrol'], ['d9641e', 'Orange'], ['1b1d20', 'Schwarz']];
   var el = function (id) { return document.getElementById(id); };
-  var colour = COLOURS[0][0];
-  var hasLogo = false;
-  var contact = '';
 
-  // --- The gift tag: it builds the link to the preview ---------------------------------------------
-  // One hyphen in the address is a space, two hyphens are a real hyphen.
-  function nameInLink(text) {
-    return encodeURIComponent(text.trim().replace(/-/g, '--').replace(/\s+/g, '-'));
-  }
-  function cleanCompany() {
-    return el('firma').value.replace(/[<>{}[\]\\/|^`"=?#]/g, '').trim() || 'Musterfirma GmbH';
-  }
-  function prize() {
-    return el('preis').value.replace(/[<>{}\\`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 110);
-  }
-  // The link to the preview. The logo lies in this browser only, so a link for another device leaves it out.
-  function preview(withLogo) {
-    var address = new URL('../', location.href);
-    address.searchParams.set('marke', cleanCompany());
-    address.searchParams.set('farbe', colour);
-    if (withLogo && hasLogo) address.searchParams.set('logo', 'lokal');
-    // The preview shows the leaderboard of the top package, with what first place wins if the visitor has said so.
-    address.searchParams.set('liste', '1');
-    if (prize()) address.searchParams.set('preis', prize());
-    return address.href + (el('name').value.trim() ? '#' + nameInLink(el('name').value) : '');
-  }
-  // The code that takes the preview from the computer to the phone, where it can stand on the table.
+  // The code takes the example greeting from the computer to the phone, where it can stand on the table.
   function drawCode(link) {
     var canvas = el('tischcode');
     var ctx = canvas.getContext('2d');
@@ -3006,122 +2750,7 @@ var qrcode = function() {
       if (code.isDark(row, column)) ctx.fillRect(offset + column * size, offset + row * size, size, size);
     }
   }
-  function update() {
-    el('vorschau').href = preview(true);
-    el('tischvorschau').href = preview(true);
-    el('tischlogo').hidden = !hasLogo;
-    el('preisbild').textContent = prize() || 'Wer am 6. Januar oben steht, bestimmt, wohin wir 500 € spenden.';
-    if (!el('b-preis').dataset.eigen) el('b-preis').value = prize();
-    if (prize() && !el('b-paket').dataset.eigen) el('b-paket').selectedIndex = 2;
-    try { drawCode(preview(false)); } catch (error) { el('tischcode').hidden = true; }
-    document.documentElement.style.setProperty('--ribbon', '#' + colour);
-    if (!el('b-firma').dataset.eigen) el('b-firma').value = el('firma').value.trim() === 'Musterfirma GmbH' ? '' : el('firma').value.trim();
-    letter();
-  }
-  function setColour(value, from) {
-    colour = value.toLowerCase();
-    if (from !== 'rad') el('farbrad').value = '#' + colour;
-    if (from !== 'wert') el('farbwert').value = '#' + colour;
-    document.querySelectorAll('#farben input').forEach(function (input) { input.checked = input.value === colour; });
-    update();
-  }
-  COLOURS.forEach(function (entry, index) {
-    var label = document.createElement('label');
-    label.className = 'punkt';
-    label.title = entry[1];
-    var input = document.createElement('input');
-    input.type = 'radio';
-    input.name = 'farbe';
-    input.value = entry[0];
-    input.checked = index === 0;
-    input.setAttribute('aria-label', entry[1]);
-    var dot = document.createElement('span');
-    dot.style.background = '#' + entry[0];
-    label.append(input, dot);
-    el('farben').appendChild(label);
-    input.addEventListener('change', function () { setColour(entry[0], 'punkt'); });
-  });
-  el('farbrad').addEventListener('input', function () { setColour(el('farbrad').value.slice(1), 'rad'); });
-  el('farbwert').addEventListener('input', function () {
-    var typed = /^#?([0-9a-f]{6})$/i.exec(el('farbwert').value.trim());
-    if (typed) setColour(typed[1], 'wert');
-  });
-  el('farbwert').addEventListener('blur', function () { el('farbwert').value = '#' + colour; });
-  el('firma').addEventListener('input', update);
-  el('name').addEventListener('input', update);
-  el('preis').addEventListener('input', update);
-  el('anhaenger').addEventListener('submit', function (event) { event.preventDefault(); });
-
-  // --- The logo: it is prepared and kept in this browser, where the preview picks it up ---------------
-  function showLogo(data) {
-    hasLogo = Boolean(data);
-    el('logobild').hidden = !data;
-    el('logoweg').hidden = !data;
-    if (data) el('logobild').src = data;
-    update();
-  }
-  function keepLogo(data, name) {
-    try {
-      localStorage.setItem(LOGO, JSON.stringify({ bild: data, name: name }));
-      el('logohinweis').textContent = 'Es bleibt auf Ihrem Gerät und wird nirgends hochgeladen.';
-      showLogo(data);
-    } catch (error) {
-      el('logohinweis').textContent = 'Dieses Logo ließ sich hier nicht ablegen. Die Vorschau zeigt Ihren Firmennamen als Schriftzug.';
-      showLogo('');
-    }
-  }
-  // A logo on a plain background gets that background taken away, so it sits on the label and on the ornament
-  // the way a cut-out logo would.
-  function prepare(image) {
-    var scale = Math.min(1, 640 / Math.max(image.naturalWidth, image.naturalHeight));
-    var canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-    var ctx = canvas.getContext('2d');
-    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-    var pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    var data = pixels.data;
-    var count = canvas.width * canvas.height;
-    var clear = 0;
-    for (var i = 0; i < count; i++) if (data[i * 4 + 3] < 128) clear++;
-    if (clear < count * 0.02) {
-      var corners = [0, canvas.width - 1, count - canvas.width, count - 1];
-      var back = [0, 1, 2].map(function (channel) {
-        return corners.reduce(function (sum, corner) { return sum + data[corner * 4 + channel]; }, 0) / 4;
-      });
-      for (var j = 0; j < count; j++) {
-        var far = Math.hypot(data[j * 4] - back[0], data[j * 4 + 1] - back[1], data[j * 4 + 2] - back[2]);
-        data[j * 4 + 3] = Math.round(255 * Math.max(0, Math.min(1, (far - 22) / 46)));
-      }
-      ctx.putImageData(pixels, 0, 0);
-    }
-    return canvas.toDataURL('image/png');
-  }
-  el('logodatei').addEventListener('change', function () {
-    var file = el('logodatei').files && el('logodatei').files[0];
-    if (!file) return;
-    if (file.size > 6 * 1024 * 1024) { el('logohinweis').textContent = 'Die Datei ist zu groß. Bitte ein Logo unter 6 MB wählen.'; return; }
-    var reader = new FileReader();
-    reader.onload = function () {
-      var source = String(reader.result);
-      // A drawing (SVG) is kept as it is; a picture is made smaller and gets its background removed.
-      if (file.type === 'image/svg+xml' && source.length < 600000) { keepLogo(source, file.name); return; }
-      var image = new Image();
-      image.onload = function () { try { keepLogo(prepare(image), file.name); } catch (error) { el('logohinweis').textContent = 'Dieses Bild ließ sich nicht lesen.'; } };
-      image.onerror = function () { el('logohinweis').textContent = 'Dieses Bild ließ sich nicht lesen.'; };
-      image.src = source;
-    };
-    reader.readAsDataURL(file);
-  });
-  el('logoweg').addEventListener('click', function () {
-    try { localStorage.removeItem(LOGO); } catch (error) { /* nothing kept, nothing to remove */ }
-    el('logodatei').value = '';
-    showLogo('');
-  });
-  try {
-    var kept = JSON.parse(localStorage.getItem(LOGO) || 'null');
-    if (kept && typeof kept.bild === 'string') { hasLogo = true; el('logobild').src = kept.bild; el('logobild').hidden = false; el('logoweg').hidden = false; }
-  } catch (error) { /* storage is optional */ }
+  try { drawCode(new URL('../?giri', location.href).href); } catch (error) { el('tischcode').hidden = true; }
 
   // --- The film of the greeting on a table: it runs while it is in view, and anyone can stop it ------------
   var film = el('film');
@@ -3143,71 +2772,6 @@ var qrcode = function() {
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; runFilm(); }, { threshold: 0.35 }).observe(film);
   } else { inView = true; runFilm(); }
-
-  // --- The order: the form becomes the text of an e-mail ---------------------------------------------
-  function letter() {
-    var lines = [
-      'Bestellung Schneeball-Gruß',
-      '',
-      'Paket: ' + el('b-paket').value,
-      'Firma: ' + el('b-firma').value.trim(),
-      'Ansprechpartner: ' + el('b-person').value.trim(),
-      'Farbe: #' + colour,
-    ].concat(el('b-paket').selectedIndex >= 2 ? ['Bestenliste, Preis für Platz 1: ' + (el('b-preis').value.trim() || '(folgt)')] : []).concat([
-      '',
-      'Die drei Schneemänner (Name, Rolle):',
-      el('b-team').value.trim() || '(folgt)',
-      '',
-      'Unser Grußtext:',
-      el('b-text').value.trim() || '(folgt)',
-      '',
-      'Unser Logo hängt an dieser E-Mail.',
-      'Die Rechnung kommt nach der Freigabe an:',
-      '(Rechnungsanschrift)',
-    ]);
-    var text = lines.join('\n');
-    el('brief').textContent = text;
-    if (contact) {
-      var subject = 'Bestellung Schneeball-Gruß' + (el('b-firma').value.trim() ? ': ' + el('b-firma').value.trim() : '');
-      el('senden').href = 'mailto:' + contact + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-    }
-    return text;
-  }
-  ['b-paket', 'b-firma', 'b-person', 'b-team', 'b-preis', 'b-text'].forEach(function (id) {
-    el(id).addEventListener('input', function () { if (id === 'b-firma' || id === 'b-preis' || id === 'b-paket') el(id).dataset.eigen = '1'; letter(); });
-  });
-  el('formular').addEventListener('submit', function (event) { event.preventDefault(); });
-  document.querySelectorAll('[data-paket]').forEach(function (button) {
-    button.addEventListener('click', function () { el('b-paket').value = button.dataset.paket; el('b-paket').dataset.eigen = '1'; letter(); });
-  });
-  function say(text) {
-    el('meldung').textContent = text;
-    clearTimeout(say.timer);
-    say.timer = setTimeout(function () { el('meldung').textContent = ''; }, 3000);
-  }
-  el('kopieren').addEventListener('click', function () {
-    var text = letter();
-    var byHand = function () {
-      var box = document.createElement('textarea');
-      box.value = text;
-      document.body.appendChild(box);
-      box.select();
-      try { document.execCommand('copy'); say('Text kopiert.'); } catch (error) { say('Kopieren hat nicht geklappt. Bitte den Text markieren.'); }
-      box.remove();
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say('Text kopiert.'); }, byHand);
-    else byHand();
-  });
-
-  // Where the order goes is kept in one small file beside the pages, so it can change without a new build.
-  fetch('../angebot.json', { cache: 'no-cache' }).then(function (response) { return response.ok ? response.json() : null; }).then(function (found) {
-    if (!found || typeof found.email !== 'string' || !/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(found.email)) return;
-    contact = found.email;
-    el('adresse').textContent = contact;
-    letter();
-  }).catch(function () { /* without the file the page shows no address */ });
-
-  update();
 })();
 </script>
 </body>
