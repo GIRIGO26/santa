@@ -34,8 +34,7 @@ Die Adresse ohne Zusatz öffnet die Angebotsseite. Jeder Link mit Firma, Namen o
 | Linkliste für einen Kunden (Namen hinein, persönliche Links heraus, QR-Code) | `https://www.santa.leia-ai.de/links/?beispiel` |
 
 - Die Seite unter `angebot/` beschreibt nur noch, was der Gruß macht. Der QR-Code öffnet als Beispiel den Gruß
-  von GIRI (`?giri`). Das Impressum verweist auf GIRI. Ohne `seite` in `angebot.json` zeigen die Grüße keinen
-  Link mehr zur Seite.
+  von GIRI (`?giri`). Ohne `seite` in `angebot.json` zeigen die Grüße keinen Link mehr zur Seite.
 - Eine Vorschau trägt an der Ecke des Logos dauerhaft das Wort „Vorschau“ und zeigt statt eines Logos einen
   Schriftzug mit dem Anfangsbuchstaben der Firma.
 - Jede Vorschau zeigt die Bestenliste, als Beispiel mit erfundenen Namen. `&preis=Text` nennt, was Platz 1
